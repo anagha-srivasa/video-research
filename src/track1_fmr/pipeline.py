@@ -32,6 +32,7 @@ class Pipeline:
         self.carry_prior = bool(carry_prior)
         self.tracker = BeliefTracker(max_tracks=max_tracks, acceleration_noise=acceleration_noise, measurement_floor=measurement_floor, ncc_threshold=ncc_threshold,containment_gate=containment_gate,adaptation_rate=adaptation_rate,stationary_noise_multiplier=stationary_noise_multiplier)
         self.last_proposal_union = None
+        self.last_selected = []
         self.last_observations = {}
         self.reid_encoder = VisualReID()
         self.frame_number=0
@@ -92,6 +93,7 @@ class Pipeline:
             heartbeat_proposals = len(anchors)
             self.last_heartbeat = float(time)
         selected = proposal_nms(proposals)
+        self.last_selected = selected
         self.last_proposal_union = np.zeros((160, 160), bool)
         for proposal in selected:
             if 'mask' in proposal:

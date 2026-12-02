@@ -1,0 +1,545 @@
+{
+  "P03_112": {
+    "disjoint_peer_count": 2,
+    "episode": "08e34528abbcfdfcf4815dcc",
+    "points": 14,
+    "timestamps_us": [
+      59580000,
+      59740000,
+      59900000
+    ],
+    "alignment_error_us": [
+      0,
+      0,
+      0
+    ],
+    "alignment_status": [
+      "official_sparse_bridge",
+      "camera_time_inferred_between_sparse_anchors",
+      "camera_time_inferred_between_sparse_anchors"
+    ],
+    "affine_mean_px": 0.7895591467484246,
+    "pose_trials": [
+      {
+        "peer_epipolar_px": 0.28144349995710494,
+        "offsets": [
+          0,
+          0,
+          0
+        ],
+        "delta_us": [
+          0,
+          0,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 0.4990601740901545
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          -1,
+          0,
+          0
+        ],
+        "delta_us": [
+          -20000,
+          0,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 0,
+        "mean_px": 7.276570893723306
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          1,
+          0,
+          0
+        ],
+        "delta_us": [
+          20000,
+          0,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 0,
+        "mean_px": 9.120206706374924
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          -1,
+          0
+        ],
+        "delta_us": [
+          0,
+          -20000,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 0,
+        "mean_px": 12.648225456214039
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          1,
+          0
+        ],
+        "delta_us": [
+          0,
+          20000,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 1,
+        "mean_px": 8.617203206558099
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          0,
+          -1
+        ],
+        "delta_us": [
+          0,
+          0,
+          -20000
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 5.097209702207173
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          0,
+          1
+        ],
+        "delta_us": [
+          0,
+          0,
+          20000
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 4.510133357585664
+      },
+      {
+        "peer_epipolar_px": 1.1380168517480165,
+        "offsets": [
+          -1,
+          -1,
+          -1
+        ],
+        "delta_us": [
+          -20000,
+          -20000,
+          -20000
+        ],
+        "projectable": 14,
+        "passed_original_gates": 11,
+        "mean_px": 2.006713041892722
+      },
+      {
+        "peer_epipolar_px": 0.8621892501591097,
+        "offsets": [
+          1,
+          1,
+          1
+        ],
+        "delta_us": [
+          20000,
+          20000,
+          20000
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 2.4689697882473927
+      }
+    ],
+    "noise": {
+      "draws_per_point": 256,
+      "sigma_px": 0.5,
+      "projectable": 3584,
+      "passed_original_gates": 3424,
+      "displacement_px_p50_p95": [
+        1.2206319806824553,
+        3.218698458545368
+      ],
+      "relative_depth_change_p50_p95": [
+        0.02546984521606127,
+        0.0748717850519893
+      ]
+    }
+  },
+  "P11_16": {
+    "disjoint_peer_count": 13,
+    "episode": "2e0103b8af579aa1e78c8ece",
+    "points": 14,
+    "timestamps_us": [
+      246246000,
+      246396150,
+      246546300
+    ],
+    "alignment_error_us": [
+      0,
+      0,
+      0
+    ],
+    "alignment_status": [
+      "official_sparse_bridge",
+      "camera_time_inferred_between_sparse_anchors",
+      "camera_time_inferred_between_sparse_anchors"
+    ],
+    "affine_mean_px": 1.179032324857579,
+    "pose_trials": [
+      {
+        "peer_epipolar_px": 2.68011286573222,
+        "offsets": [
+          0,
+          0,
+          0
+        ],
+        "delta_us": [
+          0,
+          0,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 8.856437144250052
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          -1,
+          0,
+          0
+        ],
+        "delta_us": [
+          -16683,
+          0,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 6.783273208075316
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          1,
+          0,
+          0
+        ],
+        "delta_us": [
+          16683,
+          0,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 11.154560191460046
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          -1,
+          0
+        ],
+        "delta_us": [
+          0,
+          -16683,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 2.2103304132808153
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          1,
+          0
+        ],
+        "delta_us": [
+          0,
+          16683,
+          0
+        ],
+        "projectable": 14,
+        "passed_original_gates": 1,
+        "mean_px": 16.161242416921503
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          0,
+          -1
+        ],
+        "delta_us": [
+          0,
+          0,
+          -16683
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 9.269590894875316
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          0,
+          1
+        ],
+        "delta_us": [
+          0,
+          0,
+          16683
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 8.776459896231959
+      },
+      {
+        "peer_epipolar_px": 0.8833497662794763,
+        "offsets": [
+          -1,
+          -1,
+          -1
+        ],
+        "delta_us": [
+          -16683,
+          -16683,
+          -16683
+        ],
+        "projectable": 14,
+        "passed_original_gates": 14,
+        "mean_px": 0.9441093137920797
+      },
+      {
+        "peer_epipolar_px": 5.017979212661959,
+        "offsets": [
+          1,
+          1,
+          1
+        ],
+        "delta_us": [
+          16683,
+          16683,
+          16683
+        ],
+        "projectable": 14,
+        "passed_original_gates": 1,
+        "mean_px": 18.71192669153538
+      }
+    ],
+    "noise": {
+      "draws_per_point": 256,
+      "sigma_px": 0.5,
+      "projectable": 3584,
+      "passed_original_gates": 2881,
+      "displacement_px_p50_p95": [
+        0.872710312011971,
+        2.2547188452021247
+      ],
+      "relative_depth_change_p50_p95": [
+        0.009528788603535288,
+        0.027773725559594745
+      ]
+    }
+  },
+  "P22_117": {
+    "disjoint_peer_count": 6,
+    "episode": "b5cdb477a76f2f093421570e",
+    "points": 24,
+    "timestamps_us": [
+      79700000,
+      79860000,
+      80020000
+    ],
+    "alignment_error_us": [
+      0,
+      0,
+      0
+    ],
+    "alignment_status": [
+      "official_sparse_bridge",
+      "camera_time_inferred_between_sparse_anchors",
+      "camera_time_inferred_between_sparse_anchors"
+    ],
+    "affine_mean_px": 1.392257217827499,
+    "pose_trials": [
+      {
+        "peer_epipolar_px": 2.624184068546489,
+        "offsets": [
+          0,
+          0,
+          0
+        ],
+        "delta_us": [
+          0,
+          0,
+          0
+        ],
+        "projectable": 24,
+        "passed_original_gates": 24,
+        "mean_px": 0.8525577614714607
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          -1,
+          0,
+          0
+        ],
+        "delta_us": [
+          -20000,
+          0,
+          0
+        ],
+        "projectable": 24,
+        "passed_original_gates": 23,
+        "mean_px": 1.8615392640923811
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          1,
+          0,
+          0
+        ],
+        "delta_us": [
+          20000,
+          0,
+          0
+        ],
+        "projectable": 24,
+        "passed_original_gates": 23,
+        "mean_px": 2.15270363456505
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          -1,
+          0
+        ],
+        "delta_us": [
+          0,
+          -20000,
+          0
+        ],
+        "projectable": 24,
+        "passed_original_gates": 23,
+        "mean_px": 1.6308084728647998
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          1,
+          0
+        ],
+        "delta_us": [
+          0,
+          20000,
+          0
+        ],
+        "projectable": 24,
+        "passed_original_gates": 23,
+        "mean_px": 1.5352022805181116
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          0,
+          -1
+        ],
+        "delta_us": [
+          0,
+          0,
+          -20000
+        ],
+        "projectable": 24,
+        "passed_original_gates": 24,
+        "mean_px": 1.681826410783828
+      },
+      {
+        "peer_epipolar_px": null,
+        "offsets": [
+          0,
+          0,
+          1
+        ],
+        "delta_us": [
+          0,
+          0,
+          20000
+        ],
+        "projectable": 24,
+        "passed_original_gates": 24,
+        "mean_px": 1.8703915269393014
+      },
+      {
+        "peer_epipolar_px": 2.815228354446019,
+        "offsets": [
+          -1,
+          -1,
+          -1
+        ],
+        "delta_us": [
+          -20000,
+          -20000,
+          -20000
+        ],
+        "projectable": 24,
+        "passed_original_gates": 24,
+        "mean_px": 0.8997254567592536
+      },
+      {
+        "peer_epipolar_px": 2.2707341141109154,
+        "offsets": [
+          1,
+          1,
+          1
+        ],
+        "delta_us": [
+          20000,
+          20000,
+          20000
+        ],
+        "projectable": 24,
+        "passed_original_gates": 24,
+        "mean_px": 0.9203953037951237
+      }
+    ],
+    "noise": {
+      "draws_per_point": 256,
+      "sigma_px": 0.5,
+      "projectable": 6144,
+      "passed_original_gates": 5898,
+      "displacement_px_p50_p95": [
+        0.7537463793121302,
+        1.8713501889626356
+      ],
+      "relative_depth_change_p50_p95": [
+        0.012932676058248938,
+        0.038324909951659325
+      ]
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "av": "19.0.2",
+  "machine": "arm64",
+  "opencv": "5.0.0",
+  "pilot_sha256": "12f952edc66d78d9d1f99cd264389dfffba4e1eb7621466739de4125a929093a",
+  "python": "3.13.9",
+  "script_sha256": "c6557313296b31ce7ac72f0df8330cfff7aac8b1dcb5253fb58c28973b682198",
+  "summary": {
+    "320": {
+      "by_class": {
+        "bag": {
+          "iou30": 1,
+          "iou50": 0,
+          "positives": 5
+        },
+        "other": {
+          "iou30": 0,
+          "iou50": 0,
+          "positives": 6
+        },
+        "person": {
+          "iou30": 440,
+          "iou50": 179,
+          "positives": 1934
+        }
+      },
+      "candidates": 41799,
+      "coverage": {
+        "iou30": 441,
+        "iou50": 179,
+        "positives": 1945
+      },
+      "first_30_per_clip_decode_inclusive_ms": {
+        "mean": 2.0184120333333335,
+        "p50": 1.6425415,
+        "p95": 2.4024228499999998
+      },
+      "frames": 27009,
+      "warm_core_ms": {
+        "mean": 0.731104483450351,
+        "p50": 0.70425,
+        "p95": 0.915625
+      },
+      "warm_decode_inclusive_ms": {
+        "mean": 1.731864369590252,
+        "p50": 1.579542,
+        "p95": 2.2052582999999997
+      },
+      "warm_frames": 26919
+    },
+    "640": {
+      "by_class": {
+        "bag": {
+          "iou30": 2,
+          "iou50": 0,
+          "positives": 5
+        },
+        "other": {
+          "iou30": 0,
+          "iou50": 0,
+          "positives": 6
+        },
+        "person": {
+          "iou30": 598,
+          "iou50": 259,
+          "positives": 1934
+        }
+      },
+      "candidates": 48259,
+      "coverage": {
+        "iou30": 600,
+        "iou50": 259,
+        "positives": 1945
+      },
+      "first_30_per_clip_decode_inclusive_ms": {
+        "mean": 3.7492291000000004,
+        "p50": 3.422187,
+        "p95": 3.92139115
+      },
+      "frames": 27009,
+      "warm_core_ms": {
+        "mean": 2.5406770214718226,
+        "p50": 2.446583,
+        "p95": 3.1448579999999997
+      },
+      "warm_decode_inclusive_ms": {
+        "mean": 3.551459879118838,
+        "p50": 3.374417,
+        "p95": 4.374646099999999
+      },
+      "warm_frames": 26919
+    }
+  },
+  "runs": [
+    {
+      "clip_id": "2018-03-11.14-20-00.14-25-00.school.G420",
+      "width": 320,
+      "candidates": 3315,
+      "frames": 9001,
+      "coverage": {
+        "iou30": 47,
+        "iou50": 33,
+        "positives": 84
+      }
+    },
+    {
+      "clip_id": "2018-03-05.13-20-01.13-25-01.bus.G331",
+      "width": 320,
+      "candidates": 38014,
+      "frames": 9008,
+      "coverage": {
+        "iou30": 392,
+        "iou50": 146,
+        "positives": 1856
+      }
+    },
+    {
+      "clip_id": "2018-03-07.16-50-07.16-55-07.hospital.G301",
+      "width": 320,
+      "candidates": 470,
+      "frames": 9000,
+      "coverage": {
+        "iou30": 2,
+        "iou50": 0,
+        "positives": 5
+      }
+    },
+    {
+      "clip_id": "2018-03-11.14-20-00.14-25-00.school.G420",
+      "width": 640,
+      "candidates": 3434,
+      "frames": 9001,
+      "coverage": {
+        "iou30": 47,
+        "iou50": 35,
+        "positives": 84
+      }
+    },
+    {
+      "clip_id": "2018-03-05.13-20-01.13-25-01.bus.G331",
+      "width": 640,
+      "candidates": 43103,
+      "frames": 9008,
+      "coverage": {
+        "iou30": 551,
+        "iou50": 223,
+        "positives": 1856
+      }
+    },
+    {
+      "clip_id": "2018-03-07.16-50-07.16-55-07.hospital.G301",
+      "width": 640,
+      "candidates": 1722,
+      "frames": 9000,
+      "coverage": {
+        "iou30": 2,
+        "iou50": 1,
+        "positives": 5
+      }
+    }
+  ]
+}

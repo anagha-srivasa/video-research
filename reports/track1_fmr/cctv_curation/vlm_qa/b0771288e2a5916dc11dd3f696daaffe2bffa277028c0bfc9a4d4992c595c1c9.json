@@ -1,0 +1,65 @@
+{
+  "input": {
+    "clip_id": "2018-03-05.13-20-01.13-25-01.bus.G331",
+    "window_index": 9,
+    "video_path": "work/track1_cctv/meva/media/2018-03-05.13-20-01.13-25-01.bus.G331.r13.avi",
+    "first_decode_index": 2700,
+    "last_decode_index": 2999,
+    "start_pts": 2701,
+    "end_pts": 2999,
+    "split": "development",
+    "selection_roles": [
+      "peak_change"
+    ],
+    "source_sha256": "baf9adfe5b334340c3ad9ca719a2c18ed4970df5ed394c5dd78ceb33dfd23533",
+    "reviewer_code_sha256": "8f66fe0296c3ba1fea95bb01206a9be0c404c58e144f89074664baa5d96ee062",
+    "sampled_images": [
+      {
+        "display_index": 2700,
+        "raw_pts": 2701,
+        "jpeg_sha256": "29bbfebba7f790a33ce8429a12a3438504e680c41429b93e61bb7a335fe87204"
+      },
+      {
+        "display_index": 2849,
+        "raw_pts": 2851,
+        "jpeg_sha256": "aba0a9cf6903b35fdc909996cdd5b9488c4759d5bce6cc04cb38bb2159ad958d"
+      },
+      {
+        "display_index": 2999,
+        "raw_pts": 2999,
+        "jpeg_sha256": "c7452d0ffd5ce0e8cff77369c209c66ea043db1e5a905d64ecf124b90e3e736f"
+      }
+    ],
+    "role": "offline_window_qa",
+    "human_adjudicated": false,
+    "eligible_as_reference": false,
+    "model": {
+      "key": "qwen/qwen3.8-27b",
+      "instance": "cctv-qwen-hq",
+      "variant": "qwen/qwen3.8-27b@4bit",
+      "quantization": {
+        "name": "4bit",
+        "bits_per_weight": 4
+      },
+      "config": {
+        "context_length": 65536,
+        "parallel": 4
+      }
+    },
+    "prompt": "Review these time-ordered CCTV images solely for sample quality. Select only issues visible in the supplied images. Sparse samples can be ambiguous. Return exactly one JSON object with a \"flags\" list, for example {\"flags\": []}. Allowed flags: low_light, blur, compression_artifacts, obstructed_view, crowding, camera_motion, illumination_change, uncertain. Never return {} without the \"flags\" key; use {\"flags\": []} when no listed issue is apparent. Do not identify people, infer activities, or supply trajectories or labels.",
+    "temperature": 0,
+    "max_output_tokens": 8192,
+    "reasoning": "on"
+  },
+  "qa": {
+    "flags": []
+  },
+  "stats": {
+    "input_tokens": 219,
+    "total_output_tokens": 972,
+    "reasoning_output_tokens": 964,
+    "tokens_per_second": 29.06043321607556,
+    "time_to_first_token_seconds": 0.95
+  },
+  "temperature_used": 0
+}

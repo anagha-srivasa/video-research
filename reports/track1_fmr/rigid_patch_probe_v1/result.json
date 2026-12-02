@@ -1,0 +1,417 @@
+{
+  "synthetic": {
+    "rigid": {
+      "trials": 100,
+      "initialized_points": 2500,
+      "promoted": 2500,
+      "methods": {
+        "rigid": {
+          "predictions": 100,
+          "mean_error_px": 0.2982419886593911,
+          "within_1px": 100
+        },
+        "affine": {
+          "predictions": 100,
+          "mean_error_px": 8.240570622190686,
+          "within_1px": 2
+        }
+      }
+    },
+    "pure_rotation": {
+      "trials": 100,
+      "initialized_points": 2500,
+      "promoted": 0,
+      "methods": {
+        "rigid": {
+          "predictions": 0,
+          "mean_error_px": null,
+          "within_1px": 0
+        },
+        "affine": {
+          "predictions": 100,
+          "mean_error_px": 3.9187849148398266,
+          "within_1px": 7
+        }
+      }
+    },
+    "deformation": {
+      "trials": 100,
+      "initialized_points": 2500,
+      "promoted": 2500,
+      "methods": {
+        "rigid": {
+          "predictions": 0,
+          "mean_error_px": null,
+          "within_1px": 0
+        },
+        "affine": {
+          "predictions": 100,
+          "mean_error_px": 20.13037444154037,
+          "within_1px": 0
+        }
+      }
+    }
+  },
+  "davis": {
+    "bike-packing": {
+      "affine": {
+        "predictions": 1280,
+        "mean_error_px": 0.24541232637349877,
+        "within_1px": 1197
+      },
+      "projective": {
+        "predictions": 1280,
+        "mean_error_px": 0.3750472662016483,
+        "within_1px": 1186
+      }
+    },
+    "blackswan": {
+      "affine": {
+        "predictions": 352,
+        "mean_error_px": 0.474454316741433,
+        "within_1px": 297
+      },
+      "projective": {
+        "predictions": 352,
+        "mean_error_px": 1.0040991453008452,
+        "within_1px": 281
+      }
+    },
+    "bmx-trees": {
+      "affine": {
+        "predictions": 551,
+        "mean_error_px": 0.7665455171876154,
+        "within_1px": 442
+      },
+      "projective": {
+        "predictions": 551,
+        "mean_error_px": 1.736628620777556,
+        "within_1px": 434
+      }
+    },
+    "breakdance": {
+      "affine": {
+        "predictions": 1236,
+        "mean_error_px": 0.2419762843788509,
+        "within_1px": 1173
+      },
+      "projective": {
+        "predictions": 1236,
+        "mean_error_px": 0.49527754479390035,
+        "within_1px": 1129
+      }
+    },
+    "camel": {
+      "affine": {
+        "predictions": 713,
+        "mean_error_px": 0.41909555560539324,
+        "within_1px": 636
+      },
+      "projective": {
+        "predictions": 713,
+        "mean_error_px": 0.8624644845170588,
+        "within_1px": 602
+      }
+    },
+    "car-roundabout": {
+      "affine": {
+        "predictions": 496,
+        "mean_error_px": 0.6252130630791659,
+        "within_1px": 424
+      },
+      "projective": {
+        "predictions": 496,
+        "mean_error_px": 1.1680891383641376,
+        "within_1px": 410
+      }
+    },
+    "car-shadow": {
+      "affine": {
+        "predictions": 260,
+        "mean_error_px": 0.3773741669007607,
+        "within_1px": 243
+      },
+      "projective": {
+        "predictions": 260,
+        "mean_error_px": 0.7394588743529886,
+        "within_1px": 244
+      }
+    },
+    "cows": {
+      "affine": {
+        "predictions": 602,
+        "mean_error_px": 0.24896655124937067,
+        "within_1px": 571
+      },
+      "projective": {
+        "predictions": 602,
+        "mean_error_px": 0.4181922798711492,
+        "within_1px": 559
+      }
+    },
+    "dance-twirl": {
+      "affine": {
+        "predictions": 1429,
+        "mean_error_px": 0.3853905013156913,
+        "within_1px": 1327
+      },
+      "projective": {
+        "predictions": 1429,
+        "mean_error_px": 0.5320653826156748,
+        "within_1px": 1299
+      }
+    },
+    "dog": {
+      "affine": {
+        "predictions": 188,
+        "mean_error_px": 0.8782281401936104,
+        "within_1px": 144
+      },
+      "projective": {
+        "predictions": 188,
+        "mean_error_px": 2.0841458841215785,
+        "within_1px": 127
+      }
+    },
+    "dogs-jump": {
+      "affine": {
+        "predictions": 246,
+        "mean_error_px": 0.8410495313552973,
+        "within_1px": 194
+      },
+      "projective": {
+        "predictions": 246,
+        "mean_error_px": 1.4763996297496471,
+        "within_1px": 186
+      }
+    },
+    "drift-chicane": {
+      "affine": {
+        "predictions": 762,
+        "mean_error_px": 0.21568754175325225,
+        "within_1px": 729
+      },
+      "projective": {
+        "predictions": 762,
+        "mean_error_px": 1.2412687261337787,
+        "within_1px": 721
+      }
+    },
+    "drift-straight": {
+      "affine": {
+        "predictions": 177,
+        "mean_error_px": 0.6936691202835477,
+        "within_1px": 152
+      },
+      "projective": {
+        "predictions": 177,
+        "mean_error_px": 1.0909632806603926,
+        "within_1px": 153
+      }
+    },
+    "goat": {
+      "affine": {
+        "predictions": 318,
+        "mean_error_px": 0.4798103517859281,
+        "within_1px": 278
+      },
+      "projective": {
+        "predictions": 318,
+        "mean_error_px": 0.8732103272416494,
+        "within_1px": 258
+      }
+    },
+    "gold-fish": {
+      "affine": {
+        "predictions": 886,
+        "mean_error_px": 0.6992024038867487,
+        "within_1px": 696
+      },
+      "projective": {
+        "predictions": 886,
+        "mean_error_px": 2.314947934282629,
+        "within_1px": 653
+      }
+    },
+    "horsejump-high": {
+      "affine": {
+        "predictions": 416,
+        "mean_error_px": 0.39064949444309316,
+        "within_1px": 387
+      },
+      "projective": {
+        "predictions": 416,
+        "mean_error_px": 0.840801348616501,
+        "within_1px": 373
+      }
+    },
+    "india": {
+      "affine": {
+        "predictions": 1174,
+        "mean_error_px": 0.37806314487553533,
+        "within_1px": 1095
+      },
+      "projective": {
+        "predictions": 1174,
+        "mean_error_px": 0.6443990350999823,
+        "within_1px": 1011
+      }
+    },
+    "judo": {
+      "affine": {
+        "predictions": 835,
+        "mean_error_px": 0.13738505049915092,
+        "within_1px": 819
+      },
+      "projective": {
+        "predictions": 835,
+        "mean_error_px": 0.4949485697645787,
+        "within_1px": 793
+      }
+    },
+    "kite-surf": {
+      "affine": {
+        "predictions": 290,
+        "mean_error_px": 0.6242100794043427,
+        "within_1px": 249
+      },
+      "projective": {
+        "predictions": 290,
+        "mean_error_px": 1.4624648344641031,
+        "within_1px": 232
+      }
+    },
+    "lab-coat": {
+      "affine": {
+        "predictions": 354,
+        "mean_error_px": 0.37092631263247816,
+        "within_1px": 331
+      },
+      "projective": {
+        "predictions": 354,
+        "mean_error_px": 0.8450713915913896,
+        "within_1px": 305
+      }
+    },
+    "libby": {
+      "affine": {
+        "predictions": 163,
+        "mean_error_px": 0.9420221357717709,
+        "within_1px": 134
+      },
+      "projective": {
+        "predictions": 163,
+        "mean_error_px": 2.6492016461038714,
+        "within_1px": 126
+      }
+    },
+    "loading": {
+      "affine": {
+        "predictions": 760,
+        "mean_error_px": 0.5281635309312774,
+        "within_1px": 681
+      },
+      "projective": {
+        "predictions": 760,
+        "mean_error_px": 1.5162881742823686,
+        "within_1px": 659
+      }
+    },
+    "mbike-trick": {
+      "affine": {
+        "predictions": 534,
+        "mean_error_px": 0.679191619756418,
+        "within_1px": 436
+      },
+      "projective": {
+        "predictions": 534,
+        "mean_error_px": 1.9275601137635174,
+        "within_1px": 394
+      }
+    },
+    "motocross-jump": {
+      "affine": {
+        "predictions": 48,
+        "mean_error_px": 0.9669255782954461,
+        "within_1px": 38
+      },
+      "projective": {
+        "predictions": 48,
+        "mean_error_px": 5.366458907368805,
+        "within_1px": 36
+      }
+    },
+    "paragliding-launch": {
+      "affine": {
+        "predictions": 730,
+        "mean_error_px": 0.7982593026427801,
+        "within_1px": 568
+      },
+      "projective": {
+        "predictions": 730,
+        "mean_error_px": 2.277433593246287,
+        "within_1px": 505
+      }
+    },
+    "parkour": {
+      "affine": {
+        "predictions": 281,
+        "mean_error_px": 0.6282843488132434,
+        "within_1px": 243
+      },
+      "projective": {
+        "predictions": 281,
+        "mean_error_px": 1.6334185569780173,
+        "within_1px": 237
+      }
+    },
+    "pigs": {
+      "affine": {
+        "predictions": 339,
+        "mean_error_px": 1.1469137875965913,
+        "within_1px": 225
+      },
+      "projective": {
+        "predictions": 339,
+        "mean_error_px": 1.734854748706909,
+        "within_1px": 210
+      }
+    },
+    "scooter-black": {
+      "affine": {
+        "predictions": 472,
+        "mean_error_px": 0.4276043421891672,
+        "within_1px": 424
+      },
+      "projective": {
+        "predictions": 472,
+        "mean_error_px": 0.5453269795537337,
+        "within_1px": 418
+      }
+    },
+    "shooting": {
+      "affine": {
+        "predictions": 25,
+        "mean_error_px": 0.3197989181246156,
+        "within_1px": 23
+      },
+      "projective": {
+        "predictions": 25,
+        "mean_error_px": 0.7495376246964784,
+        "within_1px": 18
+      }
+    },
+    "soapbox": {
+      "affine": {
+        "predictions": 1263,
+        "mean_error_px": 0.5839673575261792,
+        "within_1px": 1085
+      },
+      "projective": {
+        "predictions": 1263,
+        "mean_error_px": 4.170126452492416,
+        "within_1px": 1033
+      }
+    }
+  }
+}

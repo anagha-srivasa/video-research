@@ -1,0 +1,65 @@
+{
+  "input": {
+    "clip_id": "2018-03-07.16-50-07.16-55-07.hospital.G301",
+    "window_index": 5,
+    "video_path": "work/track1_cctv/meva/media/2018-03-07.16-50-07.16-55-07.hospital.G301.r13.avi",
+    "first_decode_index": 1500,
+    "last_decode_index": 1799,
+    "start_pts": 1501,
+    "end_pts": 1800,
+    "split": "development",
+    "selection_roles": [
+      "peak_change"
+    ],
+    "source_sha256": "0085509e8895bae57c9acd9042eae2bbb7e5d64faa1112f66491cb6a59801dd9",
+    "reviewer_code_sha256": "8f66fe0296c3ba1fea95bb01206a9be0c404c58e144f89074664baa5d96ee062",
+    "sampled_images": [
+      {
+        "display_index": 1500,
+        "raw_pts": 1501,
+        "jpeg_sha256": "9f2fadb2a2d91c1d5c30846ab9069a82769c09cc4ad72f81520fd95399534084"
+      },
+      {
+        "display_index": 1649,
+        "raw_pts": 1649,
+        "jpeg_sha256": "672ae5bb069ae0adeb059939128d68cbf934f5ca7ae1cc09a3cf99c578c19fa3"
+      },
+      {
+        "display_index": 1799,
+        "raw_pts": 1800,
+        "jpeg_sha256": "a7c06d33f0ad27e07ca29aa0c18e73b5b32d1ad5909af444ea9db7f2ae8e1b46"
+      }
+    ],
+    "role": "offline_window_qa",
+    "human_adjudicated": false,
+    "eligible_as_reference": false,
+    "model": {
+      "key": "qwen/qwen3.8-27b",
+      "instance": "cctv-qwen-hq",
+      "variant": "qwen/qwen3.8-27b@4bit",
+      "quantization": {
+        "name": "4bit",
+        "bits_per_weight": 4
+      },
+      "config": {
+        "context_length": 65536,
+        "parallel": 4
+      }
+    },
+    "prompt": "Review these time-ordered CCTV images solely for sample quality. Select only issues visible in the supplied images. Sparse samples can be ambiguous. Return exactly one JSON object with a \"flags\" list, for example {\"flags\": []}. Allowed flags: low_light, blur, compression_artifacts, obstructed_view, crowding, camera_motion, illumination_change, uncertain. Never return {} without the \"flags\" key; use {\"flags\": []} when no listed issue is apparent. Do not identify people, infer activities, or supply trajectories or labels.",
+    "temperature": 0,
+    "max_output_tokens": 8192,
+    "reasoning": "on"
+  },
+  "qa": {
+    "flags": []
+  },
+  "stats": {
+    "input_tokens": 219,
+    "total_output_tokens": 313,
+    "reasoning_output_tokens": 305,
+    "tokens_per_second": 29.177382050125907,
+    "time_to_first_token_seconds": 0.735
+  },
+  "temperature_used": 0
+}

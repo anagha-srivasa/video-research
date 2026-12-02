@@ -1,0 +1,45 @@
+{
+  "contract_version": 1,
+  "frozen_date": "2026-12-01",
+  "holdout_status": {
+    "validation_clips": 22,
+    "locked_test_clips": 23,
+    "external_datasets": ["cdnet2014", "personpath22", "wildtrack", "cityflowv2"],
+    "holdout_closed": true
+  },
+  "gates": {
+    "measurement_validity": {
+      "event_states": ["visible", "verified_occluded", "verified_departed", "unresolved"],
+      "censor_unresolved": true,
+      "double_review_required": true,
+      "pure_forecast_prefix_invariance": true
+    },
+    "representation": {
+      "min_rel_reduction_5f_cam_macro": 0.10,
+      "ci95_excludes_zero": true,
+      "must_beat_wrong_and_shuffled": true,
+      "max_rel_regression_1f": 0.02,
+      "require_moving_stratum": true,
+      "report_diag_normalized": true,
+      "disclose_common_init_coverage": true
+    },
+    "acquisition_floor_integrated": {
+      "min_matched_init_rate": 0.25,
+      "max_burst_precision_drop_pp": 2.0
+    },
+    "persistence_and_policy": {
+      "min_rel_logloss_reduction_vs_never_and_strongest": 0.10,
+      "ci95_excludes_zero": true,
+      "post_exit_excess_point_max": 0.0,
+      "post_exit_excess_ucb_frames_max": 1.0,
+      "require_noninferior_1_to_5s_recovery": true
+    },
+    "runtime_raw_per_run": {
+      "e2e_p95_max_ms": 20.0,
+      "e2e_p99_max_ms": 33.33,
+      "paced_30fps_miss_rate_max": 0.01,
+      "per_resolution_enforced": ["352x240", "1920x1072", "1920x1080", "1072x1920"],
+      "disallow_frame_averaged_percentiles": true
+    }
+  }
+}

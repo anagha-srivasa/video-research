@@ -1,0 +1,26 @@
+{
+  "unlabeled": {
+    "points": 272,
+    "episodes": 7,
+    "geometry_mean_px": 6.855164934128412,
+    "affine_mean_px": 1.514521347942037
+  },
+  "fixed_fixture": {
+    "points": 52,
+    "episodes": 3,
+    "geometry_mean_px": 2.912275937155345,
+    "affine_mean_px": 1.1725856505835388
+  },
+  "boundary_or_overlap": {
+    "points": 15,
+    "episodes": 4,
+    "geometry_mean_px": 2.9699676349197697,
+    "affine_mean_px": 1.603727919468875
+  },
+  "annotated_foreground": {
+    "points": 6,
+    "episodes": 4,
+    "geometry_mean_px": 9.103464969280907,
+    "affine_mean_px": 2.7706312717928614
+  }
+}
