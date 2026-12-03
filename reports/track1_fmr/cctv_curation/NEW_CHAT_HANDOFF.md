@@ -1,0 +1,25 @@
+# Track 1 handoff for a new chat — 2 December 2026
+
+Work in `/Users/anagha/projects/video_research`. The goal is an accurate, low-latency mathematical representation of video. Fixed-camera CCTV is the current test domain. The longer-term ambition is general video and 4D physical understanding. Current experiments measure 2D evidence. Novelty, physical identifiability, accuracy and runtime each need independent evidence.
+
+## How we got here
+
+Track 1 moved from egocentric point tracking and identity experiments to blind CCTV acquisition because query-initialized success leaves missed objects out of the denominator. MEVA development clips are the working corpus. CDnet2014, PersonPath22, WILDTRACK and CityFlowV2 are external evaluations reserved for later. MEVA annotations are sparse. An unlabeled frame has unknown occupancy. Use native RGB and display ordinals with the nominal within-clip clock. [Preparation](PREPARATION.md)
+
+Earlier experiments tested foreground models, peer motion, patch verification, background reappearance and measurement scheduling. Only 10,781 of 90,097 eligible anchors had matched initialization (11.97%). Shared motion showed some signal against shuffled peers, but its camera-level advantage over constant velocity was uncertain. Improving conditional tracking alone leaves the acquisition bottleneck unresolved. [Research assessment](DISCOVERY_PERFORMANCE_REVIEW.md)
+
+## Current checkpoint
+
+The transport nominator and all five forecasting arms are implemented. The first held-out development prefixes showed a small advantage for coupled transport over independent and wrong-donor forecasts. The next four-camera run froze a stronger persistence control and a local brightness-noise control. It verified 2,829 forecasts across 2,396 transitions. Only 35 patch pairs changed bin and zero changed both. Coupled transport lost to persistence on three of four cameras. The original candidate missed the predeclared criterion for advancing to learned dynamics. [Transport results](DISCOVERY_TRANSPORT_RESULTS.md) · [Bridge results, decision rules and commands](TRANSPORT_BRIDGE.md)
+
+The nominator and forecaster were rebuilding the same scene separately. Reusing the nominator's exact parent component lowered fit loss from 0.70579 to 0.63034 bits/probe and reduced model-only p95 on all five fit clips. On the four previously evaluated camera prefixes the exact-parent rescore reduced pooled loss by 2.62%. All net savings came from pairs whose bins stayed the same. The equal-stay local brightness model still leads. [Implementation](../../../src/track1_fmr/discovery_shared_transport.py) · [Fit scores and timing](shared_transport_fold2_fit.json)
+
+**Pre-review physics assessment.** On 327 eligible fit-side destinations, stationary brightness scored 4.67 levels of error against 13.12 for forward transport. A synthetic single edge gave nine equally good displacements at maximum matcher confidence. The next motion experiment should record identifiable directions and surface visibility. On a separate fit-side acquisition diagnostic, 29/77 transport IDs had a second observation within two frames. The blind review remains the independent test of which IDs represent entrances. [Research, diagnostics and practical sequence](PHYSICS_BEFORE_REVIEW.md)
+
+## Next work
+
+1. Start with the blind entrance packet for `transport_bridge_fold2_v1`. Two independent humans review the complete four prefixes. The analyst scores their records against the already published proposal ledger. Acquisition recall, delay, false births/hour and operational thresholds await those reviews. The earlier local Qwen disocclusion review carries model-proxy provenance and stays separate. [Review packet](../../../work/track1_fmr/discovery_backbone/transport_bridge_fold2_v1/blind_review/README.md)
+2. Use the fit data to develop the one- and five-frame material-point and visibility experiment described in the bridge report. Retain simple motion baselines, wrong-parent controls, camera-level results, missing initializations, unknown background and unresolved visibility. Reserve further development-camera prefixes for a frozen comparison once its targets and method are ready. [Bridge report](TRANSPORT_BRIDGE.md) · [Promotion gates](frozen_promotion_contract.json)
+3. For any proposed integration, measure the complete paced consumer separately on 352×240, 1920×1072, 1920×1080 and 1072×1920. Evaluate the 25% equivalent-anchor initialization floor and burst precision on the original anchor protocol. Track 2's previous bounded egocentric experiments did not pass the short-horizon motion gates. Independent movement references are the dependency for a broader physical forecast claim. [Track 2 assessment](../../track2_report_assessment/ASSESSMENT.md)
+
+If ideal observations still leave movement ambiguous, the alternative directed-gate evaluator estimates bounds on crossing counts. Its physical assumptions and solver remain open. [Crossing workflow](DISCOVERY_BACKBONE.md#5-alternative-if-physical-entrances-remain-ambiguous)

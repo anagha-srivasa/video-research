@@ -73,12 +73,21 @@ def _run_arms(samples: list[dict], params: dict | None = None, *, clip_id: str =
 
 
 def test_synthetic_translation_exact_bins_and_prefix_invariance() -> None:
-    # 5 static warm-up frames (bg=224 -> bin 3, obj=24 -> bin 0), then rightward translation at +4 px/frame.
-    samples = _moving_square_sequence(14)
+    # Spatially varying background row: left (x < 96) is 224 (bin 3), right (x >= 96) is 150 (bin 2).
+    # Static background at t=0..4, then dark obj=24 (bin 0) moves from x=36..52 across t=5..17 at +4 px/frame.
+    h, w = 80, 160
+    samples = []
+    for i in range(18):
+        rgb = np.full((h, w, 3), 224, dtype=np.uint8)
+        rgb[:, 96:] = 150
+        if i >= 5:
+            x = 20 + 4 * (i - 5)
+            rgb[32:48, x : x + 16] = 24
+        samples.append(_sample("synth", i, rgb))
     committed_a, scored_a, totals_a, n_probes = _run_arms(samples)
 
-    assert n_probes >= 5
-    # Verify hand-computed background-reveal (bin 3) and incoming-object (bin 0) outcomes appear on translation.
+    assert n_probes >= 8
+    # Hand-computed outcomes: trailing reveals bin 3 (bg=224), leading receives bin 0 (obj=24).
     outcomes = [
         (p["source_bin"], p["destination_bin"])
         for row in scored_a
@@ -88,14 +97,14 @@ def test_synthetic_translation_exact_bins_and_prefix_invariance() -> None:
     assert totals_a["coupled"] < totals_a["path_only"]
     assert totals_a["coupled"] < totals_a["destination_only"]
     assert totals_a["coupled"] < totals_a["wrong_source"]
-    assert totals_a["coupled"] <= totals_a["independent"] + 1e-6
+    assert totals_a["coupled"] < totals_a["independent"]
 
-    # Prefix invariance: mutate unseen suffix frames (t >= 10) and require bit-identical commits before cut.
+    # Prefix invariance: mutate unseen suffix frames (t >= 12) and require bit-identical commits before cut.
     mutated = list(samples)
-    for k in range(10, 14):
-        mutated[k] = _sample("synth", k, np.full((80, 160, 3), 120, dtype=np.uint8))
+    for k in range(12, 18):
+        mutated[k] = _sample("synth", k, np.full((h, w, 3), 120, dtype=np.uint8))
     committed_b, _, _, _ = _run_arms(mutated)
-    assert committed_a[:10] == committed_b[:10]
+    assert committed_a[:12] == committed_b[:12]
 
 
 def test_motionless_lighting_transition_and_empty_prefix() -> None:
@@ -209,3 +218,34 @@ def test_coupled_beats_independent_on_intermittent_motion() -> None:
     _, _, totals, n_probes = _run_arms(samples, params={"motion_prob": 0.65})
     assert n_probes >= 6
     assert totals["coupled"] < totals["independent"]
+
+
+def test_stride_border_touching_blob_refinement() -> None:
+    # Ensure sub-stride native refinement clamps cleanly near all four frame edges when stride > 1.
+    h, w = 480, 480
+    samples = []
+    grad = np.arange(32, dtype=np.uint8)
+    patch = np.broadcast_to(grad[None, :, None], (32, 32, 3)).copy()
+    patch[::2, :, :] = (patch[::2, :, :].astype(np.int32) // 2).astype(np.uint8)
+
+    x_left, y_top = 1, 1
+    x_right, y_bot = w - 33, h - 33
+    for i in range(12):
+        rgb = np.full((h, w, 3), 224, dtype=np.uint8)
+        if i >= 5:
+            x_left += 2
+            y_top += 2
+            x_right -= 2
+            y_bot -= 2
+        rgb[y_top : y_top + 32, x_left : x_left + 32] = patch
+        rgb[y_bot : y_bot + 32, x_right : x_right + 32] = 28
+        samples.append(_sample("border_stride", i, rgb))
+
+    _, scored, totals, n_probes = _run_arms(
+        samples,
+        params={"grid_max_dim": 160},
+        clip_id="border_stride",
+    )
+    assert len(scored) == 11
+    assert n_probes >= 1
+    assert all(np.isfinite(v) for v in totals.values())

@@ -7,7 +7,6 @@ from copy import deepcopy
 from math import erf, hypot, log2, sqrt
 from typing import Any
 
-import cv2
 import numpy as np
 from scipy import ndimage
 
@@ -18,13 +17,15 @@ _LUMA_WEIGHTS = np.array([77, 150, 29], dtype=np.int64)
 _INV_SQRT2 = 1.0 / sqrt(2.0)
 
 DEFAULT_PARAMS: dict[str, Any] = {
-    "grid_max_dim": 480,
+    "grid_max_dim": 384,
     "min_clean_frames": 4,
     "bg_alpha": 0.05,
     "motion_thresh": 10.0,
     "bg_thresh": 12.0,
+    "min_contrast": 14.0,
     "min_blob_area_grid": 4,
-    "max_search_disp_grid": 8,
+    "max_search_disp_grid": 4,
+    "min_ssd_conf": 0.20,
     "min_speed_px": 0.8,
     "patch_along_min": 2,
     "patch_along_max": 12,
@@ -42,6 +43,8 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "dirichlet_alpha": 0.5,
     "birth_min_streak": 3,
     "birth_threshold_bits": 1.25,
+    "max_probes": 16,
+    "max_pixels": 8192,
 }
 
 
@@ -120,6 +123,57 @@ def _shift_box(box: Box, dx: int, dy: int, width: int, height: int) -> Box:
     return (nx0, ny0, nx0 + bw, ny0 + bh)
 
 
+def _best_shift_ssd(
+    target: np.ndarray,
+    prev_roi: np.ndarray,
+    ox: int,
+    oy: int,
+    cx0: int,
+    cy0: int,
+    radius: int,
+    step: int,
+    ssd_zero: float,
+) -> tuple[int, int, float]:
+    """Find shift (dx, dy) minimizing sum-of-squared-differences over a coarse-to-fine grid."""
+    ph, pw = target.shape
+    hp, wp = prev_roi.shape
+    best_dx, best_dy, best_ssd = 0, 0, ssd_zero
+
+    def _eval(dx: int, dy: int) -> float | None:
+        sy0, sx0 = oy - dy, ox - dx
+        if sy0 < 0 or sy0 + ph > hp or sx0 < 0 or sx0 + pw > wp:
+            return None
+        diff = target - prev_roi[sy0 : sy0 + ph, sx0 : sx0 + pw]
+        return float((diff * diff).sum())
+
+    for dy in range(cy0 - radius, cy0 + radius + 1, step):
+        for dx in range(cx0 - radius, cx0 + radius + 1, step):
+            if dx == 0 and dy == 0:
+                continue
+            ssd = _eval(dx, dy)
+            if ssd is not None and ssd < best_ssd:
+                best_ssd, best_dx, best_dy = ssd, dx, dy
+    if step > 1:
+        cdx, cdy = best_dx, best_dy
+        for dy in range(cdy - 1, cdy + 2):
+            for dx in range(cdx - 1, cdx + 2):
+                if dx == 0 and dy == 0:
+                    continue
+                ssd = _eval(dx, dy)
+                if ssd is not None and ssd < best_ssd:
+                    best_ssd, best_dx, best_dy = ssd, dx, dy
+    return best_dx, best_dy, best_ssd
+
+
+def _rgb_luma_crop(rgb: np.ndarray, y0: int, y1: int, x0: int, x1: int) -> np.ndarray:
+    patch = rgb[y0:y1, x0:x1]
+    return (
+        patch[..., 0].astype(np.float32) * 77.0
+        + patch[..., 1].astype(np.float32) * 150.0
+        + patch[..., 2].astype(np.float32) * 29.0
+    ) * (1.0 / 256.0)
+
+
 class _CausalSceneTracker:
     """Self-contained causal background, illumination, component, and displacement state."""
 
@@ -130,6 +184,7 @@ class _CausalSceneTracker:
         self.grid_wh: tuple[int, int] | None = None
         self.last_index: int = -1
         self.prev_y: np.ndarray | None = None
+        self.prev_rgb: np.ndarray | None = None
         self.y_grid: np.ndarray | None = None
         self.bg_mean: np.ndarray | None = None
         self.bg_mad: np.ndarray | None = None
@@ -141,12 +196,7 @@ class _CausalSceneTracker:
         self.last_components: list[dict[str, Any]] = []
 
     def _grid_luma(self, rgb: np.ndarray) -> np.ndarray:
-        h, w = rgb.shape[:2]
-        if self.stride == 1:
-            small = rgb
-        else:
-            wg, hg = self.grid_wh
-            small = cv2.resize(rgb, (wg, hg), interpolation=cv2.INTER_AREA)
+        small = rgb if self.stride == 1 else rgb[:: self.stride, :: self.stride]
         return (
             small[..., 0].astype(np.float32) * 77.0
             + small[..., 1].astype(np.float32) * 150.0
@@ -163,58 +213,18 @@ class _CausalSceneTracker:
         """Estimate displacement (dx_grid, dy_grid) and SSD confidence from y_{t-1} -> y_t."""
         hg, wg = self.y_grid.shape
         pad = 2
-        px0 = max(0, gx0 - pad)
-        py0 = max(0, gy0 - pad)
-        px1 = min(wg, gx1 + pad)
-        py1 = min(hg, gy1 + pad)
-        ph, pw = py1 - py0, px1 - px0
+        px0, py0 = max(0, gx0 - pad), max(0, gy0 - pad)
+        px1, py1 = min(wg, gx1 + pad), min(hg, gy1 + pad)
         target = self.y_grid[py0:py1, px0:px1] - self.delta_step
-        prev = self.prev_y
-
-        ref0 = prev[py0:py1, px0:px1]
-        ssd_zero = float(np.mean((target - ref0) ** 2))
-        if ssd_zero <= 1e-6:
+        d0 = target - self.prev_y[py0:py1, px0:px1]
+        ssd_zero = float((d0 * d0).sum())
+        if ssd_zero <= 1e-4:
             return 0.0, 0.0, 0.0
-
         r_max = min(int(self.cfg["max_search_disp_grid"]), max(2, max(wg, hg) // 2))
-        best_dx, best_dy = 0, 0
-        best_ssd = ssd_zero
-        # Coarse search (step 2 when radius > 4), then local +/-1 refinement.
         step = 2 if r_max > 4 else 1
-        for dy in range(-r_max, r_max + 1, step):
-            sy0 = py0 - dy
-            sy1 = sy0 + ph
-            if sy0 < 0 or sy1 > hg:
-                continue
-            for dx in range(-r_max, r_max + 1, step):
-                if dx == 0 and dy == 0:
-                    continue
-                sx0 = px0 - dx
-                sx1 = sx0 + pw
-                if sx0 < 0 or sx1 > wg:
-                    continue
-                cand = prev[sy0:sy1, sx0:sx1]
-                ssd = float(np.mean((target - cand) ** 2))
-                if ssd < best_ssd:
-                    best_ssd, best_dx, best_dy = ssd, dx, dy
-        if step > 1:
-            cdx, cdy = best_dx, best_dy
-            for dy in range(cdy - 1, cdy + 2):
-                sy0 = py0 - dy
-                sy1 = sy0 + ph
-                if sy0 < 0 or sy1 > hg:
-                    continue
-                for dx in range(cdx - 1, cdx + 2):
-                    if dx == 0 and dy == 0:
-                        continue
-                    sx0 = px0 - dx
-                    sx1 = sx0 + pw
-                    if sx0 < 0 or sx1 > wg:
-                        continue
-                    cand = prev[sy0:sy1, sx0:sx1]
-                    ssd = float(np.mean((target - cand) ** 2))
-                    if ssd < best_ssd:
-                        best_ssd, best_dx, best_dy = ssd, dx, dy
+        best_dx, best_dy, best_ssd = _best_shift_ssd(
+            target, self.prev_y, px0, py0, 0, 0, r_max, step, ssd_zero
+        )
         if best_dx == 0 and best_dy == 0:
             return 0.0, 0.0, 0.0
         conf = max(0.0, min(1.0, 1.0 - best_ssd / max(ssd_zero, 1e-3)))
@@ -222,17 +232,47 @@ class _CausalSceneTracker:
 
     def _refine_native_velocity(
         self,
-        prev_rgb_crop_box: Box | None,
         cur_rgb: np.ndarray,
         comp_native: Box,
         vx_init: float,
         vy_init: float,
-    ) -> tuple[float, float]:
-        """Keep exact grid-scaled velocity; fast sub-stride refinement happens via tracker continuity."""
-        del prev_rgb_crop_box, cur_rgb, comp_native
-        return vx_init, vy_init
+        ssd_conf_init: float,
+    ) -> tuple[float, float, float]:
+        """Refine displacement on a bounded native ROI crop for sub-stride precision."""
+        if self.stride <= 1 or self.prev_rgb is None or ssd_conf_init >= 0.9:
+            return vx_init, vy_init, ssd_conf_init
+        h, w = cur_rgb.shape[:2]
+        bx0, by0, bx1, by1 = comp_native
+        pad = max(2, min(4, self.stride))
+        px0, py0 = max(0, bx0 - pad), max(0, by0 - pad)
+        px1, py1 = min(w, bx1 + pad), min(h, by1 + pad)
+        cw, ch = px1 - px0, py1 - py0
+        if cw > 128 or ch > 160 or cw < 3 or ch < 3:
+            return vx_init, vy_init, ssd_conf_init
+        cx0, cy0 = int(round(vx_init)), int(round(vy_init))
+        r_nat = max(3, self.stride)
+        sy_min = max(0, min(py0, py0 - (cy0 + r_nat)))
+        sy_max = min(h, max(py1, py1 - (cy0 - r_nat)))
+        sx_min = max(0, min(px0, px0 - (cx0 + r_nat)))
+        sx_max = min(w, max(px1, px1 - (cx0 - r_nat)))
+        if sy_max - sy_min < ch or sx_max - sx_min < cw:
+            return vx_init, vy_init, ssd_conf_init
+        cur_patch = _rgb_luma_crop(cur_rgb, py0, py1, px0, px1) - self.delta_step
+        prev_roi_y = _rgb_luma_crop(self.prev_rgb, sy_min, sy_max, sx_min, sx_max)
+        ox, oy = px0 - sx_min, py0 - sy_min
+        d0 = cur_patch - prev_roi_y[oy : oy + ch, ox : ox + cw]
+        ssd_zero = float((d0 * d0).sum())
+        if ssd_zero <= 1e-4:
+            return vx_init, vy_init, ssd_conf_init
+        best_dx, best_dy, best_ssd = _best_shift_ssd(
+            cur_patch, prev_roi_y, ox, oy, cx0, cy0, r_nat, 2, ssd_zero
+        )
+        if best_dx == 0 and best_dy == 0:
+            return vx_init, vy_init, ssd_conf_init
+        conf = max(ssd_conf_init, max(0.0, min(1.0, 1.0 - best_ssd / max(ssd_zero, 1e-3))))
+        return float(best_dx), float(best_dy), conf
 
-    def update(self, frame: Frame) -> list[dict[str, Any]]:
+    def update(self, frame: Frame, *, extract_components: bool = True, update_background: bool = True) -> list[dict[str, Any]]:
         if frame.index == self.last_index:
             return self.last_components
         h, w = frame.rgb.shape[:2]
@@ -240,8 +280,8 @@ class _CausalSceneTracker:
             self.native_wh = (w, h)
             gmax = int(self.cfg["grid_max_dim"])
             self.stride = max(1, (max(h, w) + gmax - 1) // gmax) if max(h, w) > gmax else 1
-            wg = max(1, (w + self.stride - 1) // self.stride) if self.stride > 1 else w
-            hg = max(1, (h + self.stride - 1) // self.stride) if self.stride > 1 else h
+            wg = len(range(0, w, self.stride))
+            hg = len(range(0, h, self.stride))
             self.grid_wh = (wg, hg)
             self.scene_row_hist = np.full((8, 4), float(self.cfg["dirichlet_alpha"]), dtype=np.float64)
 
@@ -250,18 +290,24 @@ class _CausalSceneTracker:
         self.y_grid = y
 
         # Update causal spatial-band luma histogram (8 vertical rows x 4 luma bins).
-        bins = np.clip((y // 64.0).astype(np.int32), 0, 3)
-        band_idx = np.clip((np.arange(hg, dtype=np.int32) * 8) // max(1, hg), 0, 7)
-        for b in range(8):
-            rows_b = bins[band_idx == b]
-            if rows_b.size:
-                self.scene_row_hist[b] += np.bincount(rows_b.ravel(), minlength=4)
+        bins = np.clip((y * (1.0 / 64.0)).astype(np.int32), 0, 3)
+        band_idx = np.clip((np.arange(hg, dtype=np.int32) * 8) // max(1, hg), 0, 7)[:, None]
+        flat_hist = np.bincount((band_idx * 4 + bins).ravel(), minlength=32)
+        self.scene_row_hist += flat_hist.reshape(8, 4)
+
+        if not update_background:
+            self.prev_y = y.copy()
+            self.prev_rgb = frame.rgb
+            self.last_index = frame.index
+            self.last_components = []
+            return []
 
         if frame.index == 0 or self.prev_y is None:
             self.bg_mean = y.copy()
             self.bg_mad = np.full((hg, wg), 4.0, dtype=np.float32)
             self.clean_count = np.zeros((hg, wg), dtype=np.int32)
             self.prev_y = y.copy()
+            self.prev_rgb = frame.rgb
             self.delta_step = 0.0
             self.last_index = frame.index
             self.last_components = []
@@ -286,19 +332,14 @@ class _CausalSceneTracker:
         # Unmask vacated stationary ghosts: pixels matching clean spatial median background
         # where stale bg_mean disagreed, and mark connected still-present body unknown.
         occ_extra = np.zeros((hg, wg), dtype=bool)
-        if np.any(fg_bg_mask) and np.any(bg_known):
-            med_w = max(8, wg // 2)
-            med_h = max(8, hg // 2)
-            bg_small = cv2.resize(
-                np.clip(self.bg_mean, 0.0, 255.0).astype(np.uint8),
-                (med_w, med_h),
-                interpolation=cv2.INTER_NEAREST,
-            )
-            k_med = max(5, min(25, (min(med_h, med_w) // 2) | 1))
+        if np.any(fg_bg_mask) and np.any(bg_known) and (np.any(fg_bg_mask & diff_mask) or frame.index % 8 == 0):
+            sub_step = 8 if min(hg, wg) >= 96 else (4 if min(hg, wg) >= 48 else 2)
+            bg_sub = self.bg_mean[::sub_step, ::sub_step]
+            k_med = max(5, min(7, (min(bg_sub.shape) // 2) | 1))
             if k_med % 2 == 0:
                 k_med += 1
-            med_small = cv2.medianBlur(bg_small, k_med)
-            neighbor_bg = cv2.resize(med_small, (wg, hg), interpolation=cv2.INTER_NEAREST).astype(np.float32)
+            med_small = ndimage.median_filter(bg_sub, size=k_med, mode="nearest")
+            neighbor_bg = np.repeat(np.repeat(med_small, sub_step, axis=0), sub_step, axis=1)[:hg, :wg]
             nbg_diff = np.abs(self.bg_mean - neighbor_bg) > fg_thresh
             y_match_nbg = np.abs(y - neighbor_bg) <= 0.75 * fg_thresh
             vacated_ghost = fg_bg_mask & nbg_diff & y_match_nbg
@@ -319,8 +360,10 @@ class _CausalSceneTracker:
                         bg_known[touched] = False
                         occ_extra = touched
 
-        # Current occupied pixels exclude trails that already reverted back to clean bg_mean.
-        occ_now = np.where(bg_known, fg_bg_mask | (diff_mask & fg_bg_mask), diff_mask) | occ_extra
+        # Any !bg_known pixel diverging from current bg_mean estimate (e.g. unmasked body) stays occupied.
+        unknown_fg = (~bg_known) & (np.abs(y - self.bg_mean) > fg_thresh)
+        # Current occupied pixels exclude trails that already reverted back to clean/unmasked bg_mean.
+        occ_now = np.where(bg_known, fg_bg_mask | (diff_mask & fg_bg_mask), diff_mask | unknown_fg) | occ_extra
         # Mild 1-cell dilation prevents eroding moving object cores during background update.
         occ_padded = ndimage.binary_dilation(occ_now | diff_mask, structure=np.ones((3, 3), dtype=bool))
         clean_mask = ~occ_padded
@@ -344,14 +387,18 @@ class _CausalSceneTracker:
         if np.any(cold_changed):
             self.clean_count[cold_changed] = 0
 
+        # Exclude recently unmasked vacated background pixels that now agree with bg_mean.
+        reverted_to_bg = (~bg_known) & diff_mask & (~unknown_fg) & (np.abs(self.prev_y - self.bg_mean) > fg_thresh)
+        active_unknown = (diff_mask & (~reverted_to_bg)) | unknown_fg
+
         # Extract connected components of current foreground/motion that overlap recent change.
         min_area = int(self.cfg["min_blob_area_grid"])
         if wg * hg <= 4096:
             min_area = min(min_area, 2)
-        unknown_fg = (~bg_known) & (np.abs(y - self.bg_mean) > fg_thresh)
-        active_pixels = np.where(bg_known, fg_bg_mask, diff_mask | unknown_fg) | occ_extra
-        if not np.any(active_pixels) or not np.any(diff_mask):
+        active_pixels = np.where(bg_known, fg_bg_mask, active_unknown) | occ_extra
+        if not extract_components or not np.any(active_pixels) or not np.any(diff_mask):
             self.prev_y = y.copy()
+            self.prev_rgb = frame.rgb
             self.last_index = frame.index
             self.last_components = []
             # Age out lost tracks gently.
@@ -365,6 +412,7 @@ class _CausalSceneTracker:
         diff_near = ndimage.binary_dilation(diff_mask, structure=np.ones((3, 3), dtype=bool))
         sx_scale = w / wg
         sy_scale = h / hg
+        min_contrast = float(self.cfg["min_contrast"])
         raw_blobs: list[dict[str, Any]] = []
         for lab_idx, sl in enumerate(slices, start=1):
             if sl is None:
@@ -375,6 +423,10 @@ class _CausalSceneTracker:
                 continue
             gy0, gy1 = sl[0].start, sl[0].stop
             gx0, gx1 = sl[1].start, sl[1].stop
+            contrast = float(np.abs(y[gy0:gy1, gx0:gx1] - self.bg_mean[gy0:gy1, gx0:gx1]).mean())
+            motion_energy = float(d_frame[gy0:gy1, gx0:gx1].mean())
+            if contrast < min_contrast and motion_energy < min_contrast:
+                continue
             vx_g, vy_g, ssd_conf = self._estimate_component_velocity(gx0, gy0, gx1, gy1)
             bx0 = max(0, int(round(gx0 * sx_scale)))
             by0 = max(0, int(round(gy0 * sy_scale)))
@@ -382,9 +434,7 @@ class _CausalSceneTracker:
             by1 = min(h, max(by0 + 1, int(round(gy1 * sy_scale))))
             cx = 0.5 * (bx0 + bx1)
             cy = 0.5 * (by0 + by1)
-            area_bg_known = float(np.mean(bg_known[gy0:gy1, gx0:gx1]))
-            contrast = float(np.mean(np.abs(y[gy0:gy1, gx0:gx1] - self.bg_mean[gy0:gy1, gx0:gx1])))
-            motion_energy = float(np.mean(d_frame[gy0:gy1, gx0:gx1]))
+            area_bg_known = float(bg_known[gy0:gy1, gx0:gx1].mean())
             raw_blobs.append(
                 {
                     "box_nat": (bx0, by0, bx1, by1),
@@ -445,7 +495,9 @@ class _CausalSceneTracker:
                 streak = 1
             b["track_id"] = tid
             b["probe_id"] = f"h_{tid:04d}"
-            b["vx"], b["vy"] = self._refine_native_velocity(None, frame.rgb, b["box_nat"], vx, vy)
+            b["vx"], b["vy"], b["ssd_conf"] = self._refine_native_velocity(
+                frame.rgb, b["box_nat"], vx, vy, b["ssd_conf"]
+            )
             b["streak"] = streak
             updated_tracks[tid] = {
                 "cx": b["cx"],
@@ -463,6 +515,7 @@ class _CausalSceneTracker:
                 updated_tracks[tid] = tr
         self.tracks = updated_tracks
         self.prev_y = y.copy()
+        self.prev_rgb = frame.rgb
         self.last_index = frame.index
         self.last_components = raw_blobs
         return raw_blobs
@@ -501,8 +554,13 @@ class _CausalSceneTracker:
 
 
 def _build_trailing_leading_pair(
-    blob: dict[str, Any], width: int, height: int, cfg: dict[str, Any]
-) -> tuple[Box, Box] | None:
+    blob: dict[str, Any],
+    width: int,
+    height: int,
+    cfg: dict[str, Any],
+    rgb: np.ndarray | None = None,
+    scene: _CausalSceneTracker | None = None,
+) -> tuple[Box, Box, float] | None:
     """Place disjoint native source (trailing) and destination (leading) rectangles."""
     bx0, by0, bx1, by1 = blob["box_nat"]
     bw, bh = bx1 - bx0, by1 - by0
@@ -519,48 +577,86 @@ def _build_trailing_leading_pair(
         along_min = min(along_min, 1)
         perp_min = min(perp_min, 1)
 
+    step_x, step_y = int(round(vx)), int(round(vy))
+    candidates: list[tuple[Box, Box, int]] = []
     if abs(vx) >= abs(vy):
         if bw < 3:
             return None
         pw = max(along_min, min(along_max, int(abs(vx)), max(1, bw // 2)))
-        ph = max(perp_min, min(perp_max, bh, max(perp_min, int(round(0.75 * bh)))))
+        ph = max(perp_min, min(perp_max, bh, max(perp_min, int(round(0.65 * bh)))))
         if bw <= pw:
             pw = max(1, bw // 2)
         cy = (by0 + by1) // 2
-        sy0 = max(0, min(height - ph, cy - ph // 2))
-        sy1 = sy0 + ph
-        dy_shift = int(round(vy))
-        dy0 = max(0, min(height - ph, sy0 + dy_shift))
-        dy1 = dy0 + ph
-        if vx >= 0:
-            src = _clamp_box(bx0, sy0, bx0 + pw, sy1, width, height)
-            dst = _clamp_box(bx1, dy0, bx1 + pw, dy1, width, height)
-        else:
-            src = _clamp_box(bx1 - pw, sy0, bx1, sy1, width, height)
-            dst = _clamp_box(bx0 - pw, dy0, bx0, dy1, width, height)
+        y_offsets = (0,) if rgb is None or bh < ph + 4 else (0, -max(2, ph // 2), max(2, ph // 2))
+        nudges = (0,) if scene is None or scene.stride <= 1 else (0, -2, 2)
+        for dy_off in y_offsets:
+            sy0 = max(0, min(height - ph, cy - ph // 2 + dy_off))
+            sy1 = sy0 + ph
+            dy0 = max(0, min(height - ph, sy0 + step_y))
+            dy1 = dy0 + ph
+            for ns in nudges:
+                for nd in nudges:
+                    if vx >= 0:
+                        src = _clamp_box(bx0 + ns, sy0, min(bx1, bx0 + ns + pw), sy1, width, height)
+                        dst = _clamp_box(bx1 + nd, dy0, bx1 + nd + pw, dy1, width, height)
+                    else:
+                        src = _clamp_box(max(bx0, bx1 + ns - pw), sy0, bx1 + ns, sy1, width, height)
+                        dst = _clamp_box(bx0 + nd - pw, dy0, bx0 + nd, dy1, width, height)
+                    if src and dst and not _boxes_overlap(src, dst):
+                        candidates.append((src, dst, abs(dy_off) + abs(ns) + abs(nd)))
     else:
         if bh < 3:
             return None
         ph = max(along_min, min(along_max, int(abs(vy)), max(1, bh // 2)))
-        pw = max(perp_min, min(perp_max, bw, max(perp_min, int(round(0.75 * bw)))))
+        pw = max(perp_min, min(perp_max, bw, max(perp_min, int(round(0.65 * bw)))))
         if bh <= ph:
             ph = max(1, bh // 2)
         cx = (bx0 + bx1) // 2
-        sx0 = max(0, min(width - pw, cx - pw // 2))
-        sx1 = sx0 + pw
-        dx_shift = int(round(vx))
-        dx0 = max(0, min(width - pw, sx0 + dx_shift))
-        dx1 = dx0 + pw
-        if vy >= 0:
-            src = _clamp_box(sx0, by0, sx1, by0 + ph, width, height)
-            dst = _clamp_box(dx0, by1, dx1, by1 + ph, width, height)
-        else:
-            src = _clamp_box(sx0, by1 - ph, sx1, by1, width, height)
-            dst = _clamp_box(dx0, by0 - ph, dx1, by0, width, height)
+        x_offsets = (0,) if rgb is None or bw < pw + 4 else (0, -max(2, pw // 2), max(2, pw // 2))
+        nudges = (0,) if scene is None or scene.stride <= 1 else (0, -2, 2)
+        for dx_off in x_offsets:
+            sx0 = max(0, min(width - pw, cx - pw // 2 + dx_off))
+            sx1 = sx0 + pw
+            dx0 = max(0, min(width - pw, sx0 + step_x))
+            dx1 = dx0 + pw
+            for ns in nudges:
+                for nd in nudges:
+                    if vy >= 0:
+                        src = _clamp_box(sx0, by0 + ns, sx1, min(by1, by0 + ns + ph), width, height)
+                        dst = _clamp_box(dx0, by1 + nd, dx1, by1 + nd + ph, width, height)
+                    else:
+                        src = _clamp_box(sx0, max(by0, by1 + ns - ph), sx1, by1 + ns, width, height)
+                        dst = _clamp_box(dx0, by0 + nd - ph, dx1, by0 + nd, width, height)
+                    if src and dst and not _boxes_overlap(src, dst):
+                        candidates.append((src, dst, abs(dx_off) + abs(ns) + abs(nd)))
 
-    if src is None or dst is None or _boxes_overlap(src, dst):
+    if not candidates:
         return None
-    return src, dst
+    if rgb is None or scene is None:
+        src, dst, _ = candidates[0]
+        return src, dst, 0.0
+
+    best_item: tuple[float, int, Box, Box] | None = None
+    for src, dst, pen in candidates:
+        bg_known, mu_bg, _ = scene.patch_bg_stats(src)
+        if not bg_known:
+            if pen == 0:
+                return src, dst, 0.0
+            continue
+        mu_src = _native_mean_luma(rgb, src)
+        mu_dst = _native_mean_luma(rgb, dst)
+        adv_box = _shift_box(dst, -step_x, -step_y, width, height)
+        mu_adv = _native_mean_luma(rgb, adv_box)
+        src_c = abs(mu_src - mu_bg)
+        dst_c = abs(mu_adv - mu_dst)
+        cross_bin_bonus = 32.0 if (int(mu_src // 64.0) != int(mu_bg // 64.0) and int(mu_adv // 64.0) != int(mu_dst // 64.0)) else 0.0
+        edge_score = min(src_c, dst_c) + 0.25 * (src_c + dst_c) + cross_bin_bonus
+        if best_item is None or (edge_score, -pen) > (best_item[0], best_item[1]):
+            best_item = (edge_score, -pen, src, dst)
+    if best_item is None:
+        src, dst, _ = candidates[0]
+        return src, dst, 0.0
+    return best_item[2], best_item[3], best_item[0]
 
 
 class TransportNominator:
@@ -575,24 +671,39 @@ class TransportNominator:
             return ()
         w, h = self.scene.native_wh
         cfg = self.scene.cfg
+        min_contrast = float(cfg["min_contrast"])
+        min_ssd_conf = float(cfg["min_ssd_conf"])
         candidates: list[tuple[float, float, str, Box, Box]] = []
         for b in blobs:
-            pair = _build_trailing_leading_pair(b, w, h, cfg)
+            if b["contrast"] < min_contrast and b["motion_energy"] < min_contrast:
+                continue
+            if b["ssd_conf"] < min_ssd_conf and b["streak"] < 2:
+                continue
+            pair = _build_trailing_leading_pair(b, w, h, cfg, rgb=frame.rgb, scene=self.scene)
             if pair is None:
                 continue
-            src, dst = pair
-            score = (b["motion_energy"] + 0.5 * b["contrast"]) * (1.0 + b["ssd_conf"])
+            src, dst, edge_score = pair
+            score = edge_score + (b["motion_energy"] + 0.5 * b["contrast"]) * (1.0 + b["ssd_conf"])
             candidates.append((score, b["contrast"], b["probe_id"], src, dst))
         # Deterministic priority & tie rule before applying overlap/probe/pixel budgets.
         candidates.sort(key=lambda item: (-item[0], -item[1], item[2]))
 
+        max_probes = int(cfg["max_probes"])
+        max_pixels = int(cfg["max_pixels"])
+        total_px = 0
         chosen: list[Probe] = []
         used_boxes: list[Box] = []
         for _, _, pid, src, dst in candidates:
+            if len(chosen) >= max_probes:
+                break
+            pair_px = (src[2] - src[0]) * (src[3] - src[1]) + (dst[2] - dst[0]) * (dst[3] - dst[1])
+            if total_px + pair_px > max_pixels:
+                continue
             if any(_boxes_overlap(src, prev) or _boxes_overlap(dst, prev) for prev in used_boxes):
                 continue
             chosen.append(Probe(pid, src, dst))
             used_boxes.extend((src, dst))
+            total_px += pair_px
         return tuple(chosen)
 
 
@@ -718,8 +829,8 @@ class TransportArm:
 
         pi_move = float(
             np.clip(
-                float(cfg["motion_prob"]) * (0.7 + 0.35 * ssd_conf),
-                0.08,
+                float(cfg["motion_prob"]) * (0.35 + 0.75 * ssd_conf),
+                0.05,
                 0.92,
             )
         )
@@ -756,11 +867,6 @@ class TransportArm:
         sigma_stay = float(cfg["sigma_stay"])
         p_adv = _gaussian_4bins(mu_adv, sigma_adv, eps)
         p_stay_dst = _gaussian_4bins(mu_dst_now, sigma_stay, eps)
-        p_dst_marg = pi_move * p_adv + (1.0 - pi_move) * p_stay_dst
-
-        if self.role == "destination_only":
-            joint = np.outer(scene_src, p_dst_marg).reshape(16)
-            return joint, null_joint, birth_cand
 
         if bg_known:
             p_bg = _gaussian_4bins(mu_bg, std_bg, eps)
@@ -770,13 +876,8 @@ class TransportArm:
             p_bg /= float(p_bg.sum())
 
         p_stay_src = _gaussian_4bins(mu_src_now, sigma_stay, eps)
-        p_src_marg = pi_move * p_bg + (1.0 - pi_move) * p_stay_src
 
-        if self.role == "independent":
-            joint = np.outer(p_src_marg, p_dst_marg).reshape(16)
-            return joint, null_joint, birth_cand
-
-        # coupled and wrong_source mix shared transport (Z=1) with stalled/nuisance dynamics (Z=0).
+        # Shared transport mixture (Z=1 moving together vs Z=0 stalled/global illumination drift).
         move_joint = np.outer(p_bg, p_adv)
         stay_base = np.outer(p_stay_src, p_stay_dst)
         shift_step = float(cfg["illum_shift_step"])
@@ -786,12 +887,28 @@ class TransportArm:
         ) * 0.5
         w_illum = float(cfg["illum_corr_weight"])
         stall_joint = (1.0 - w_illum) * stay_base + w_illum * illum_joint
-        joint = (pi_move * move_joint + (1.0 - pi_move) * stall_joint).reshape(16)
-        return joint, null_joint, birth_cand
+        coupled_joint = pi_move * move_joint + (1.0 - pi_move) * stall_joint
+
+        if self.role == "destination_only":
+            p_dst_marg = coupled_joint.sum(axis=0)
+            joint = np.outer(scene_src, p_dst_marg).reshape(16)
+            return joint, null_joint, birth_cand
+
+        if self.role == "independent":
+            p_src_marg = coupled_joint.sum(axis=1)
+            p_dst_marg = coupled_joint.sum(axis=0)
+            joint = np.outer(p_src_marg, p_dst_marg).reshape(16)
+            return joint, null_joint, birth_cand
+
+        return coupled_joint.reshape(16), null_joint, birth_cand
 
     def __call__(self, frame: Frame, probes: tuple[Probe, ...]) -> Mapping[str, Forecast]:
         """Issue normalized 16-bin joint forecasts per probe and optional causal birth now."""
-        components = self.scene.update(frame)
+        components = self.scene.update(
+            frame,
+            extract_components=bool(probes) and self.role != "path_only",
+            update_background=self.role != "path_only",
+        )
         self._update_birth_evidence(frame, probes)
 
         cfg = self.scene.cfg

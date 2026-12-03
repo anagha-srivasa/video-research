@@ -1,0 +1,228 @@
+{
+  "kind": "unlabelled_fit_side_association_diagnostic",
+  "script_sha256": "b45065884de8f7a99704c7e60d52a1d2cd10ae1fa02d1f3757fd333fc634a49a",
+  "opencv": "5.0.0",
+  "protocol_sha256": "4b23d7ff53982982db8619836106960a5492324817e9971642daa7599d53f42a",
+  "decoded_frames_per_clip": 120,
+  "first_observation_interval": [
+    30,
+    118
+  ],
+  "subsequent_observation_deadline_frames": 2,
+  "clips": {
+    "2018-03-05.10-40-00.10-45-00.hospital.G479": {
+      "transport": {
+        "proposals_all_frames": 3,
+        "stationary": {
+          "first_observed_ids": 0,
+          "confirmed_by_second_observation": 0,
+          "second_observation_at_plus_one": 0,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 0
+        },
+        "cv_iou": {
+          "first_observed_ids": 0,
+          "confirmed_by_second_observation": 0,
+          "second_observation_at_plus_one": 0,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 0
+        }
+      },
+      "mog2": {
+        "proposals_all_frames": 0,
+        "stationary": {
+          "first_observed_ids": 0,
+          "confirmed_by_second_observation": 0,
+          "second_observation_at_plus_one": 0,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 0
+        },
+        "cv_iou": {
+          "first_observed_ids": 0,
+          "confirmed_by_second_observation": 0,
+          "second_observation_at_plus_one": 0,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 0
+        }
+      }
+    },
+    "2018-03-07.17-00-00.17-05-00.bus.G331": {
+      "transport": {
+        "proposals_all_frames": 110,
+        "stationary": {
+          "first_observed_ids": 18,
+          "confirmed_by_second_observation": 4,
+          "second_observation_at_plus_one": 3,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 14
+        },
+        "cv_iou": {
+          "first_observed_ids": 18,
+          "confirmed_by_second_observation": 4,
+          "second_observation_at_plus_one": 3,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 14
+        }
+      },
+      "mog2": {
+        "proposals_all_frames": 1059,
+        "stationary": {
+          "first_observed_ids": 71,
+          "confirmed_by_second_observation": 53,
+          "second_observation_at_plus_one": 53,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 18
+        },
+        "cv_iou": {
+          "first_observed_ids": 71,
+          "confirmed_by_second_observation": 56,
+          "second_observation_at_plus_one": 56,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 15
+        }
+      }
+    },
+    "2018-03-07.17-25-01.17-30-01.hospital.G436": {
+      "transport": {
+        "proposals_all_frames": 101,
+        "stationary": {
+          "first_observed_ids": 33,
+          "confirmed_by_second_observation": 16,
+          "second_observation_at_plus_one": 15,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 17
+        },
+        "cv_iou": {
+          "first_observed_ids": 26,
+          "confirmed_by_second_observation": 11,
+          "second_observation_at_plus_one": 10,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 15
+        }
+      },
+      "mog2": {
+        "proposals_all_frames": 532,
+        "stationary": {
+          "first_observed_ids": 15,
+          "confirmed_by_second_observation": 12,
+          "second_observation_at_plus_one": 11,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 3
+        },
+        "cv_iou": {
+          "first_observed_ids": 15,
+          "confirmed_by_second_observation": 10,
+          "second_observation_at_plus_one": 9,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 5
+        }
+      }
+    },
+    "2018-03-11.16-30-00.16-35-00.school.G299": {
+      "transport": {
+        "proposals_all_frames": 82,
+        "stationary": {
+          "first_observed_ids": 9,
+          "confirmed_by_second_observation": 4,
+          "second_observation_at_plus_one": 3,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 5
+        },
+        "cv_iou": {
+          "first_observed_ids": 9,
+          "confirmed_by_second_observation": 4,
+          "second_observation_at_plus_one": 3,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 5
+        }
+      },
+      "mog2": {
+        "proposals_all_frames": 542,
+        "stationary": {
+          "first_observed_ids": 29,
+          "confirmed_by_second_observation": 24,
+          "second_observation_at_plus_one": 22,
+          "second_observation_at_plus_two": 2,
+          "no_confirmation_by_deadline": 5
+        },
+        "cv_iou": {
+          "first_observed_ids": 29,
+          "confirmed_by_second_observation": 24,
+          "second_observation_at_plus_one": 22,
+          "second_observation_at_plus_two": 2,
+          "no_confirmation_by_deadline": 5
+        }
+      }
+    },
+    "2018-03-11.17-10-00.17-15-00.school.G639": {
+      "transport": {
+        "proposals_all_frames": 53,
+        "stationary": {
+          "first_observed_ids": 17,
+          "confirmed_by_second_observation": 5,
+          "second_observation_at_plus_one": 4,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 12
+        },
+        "cv_iou": {
+          "first_observed_ids": 17,
+          "confirmed_by_second_observation": 5,
+          "second_observation_at_plus_one": 4,
+          "second_observation_at_plus_two": 1,
+          "no_confirmation_by_deadline": 12
+        }
+      },
+      "mog2": {
+        "proposals_all_frames": 0,
+        "stationary": {
+          "first_observed_ids": 0,
+          "confirmed_by_second_observation": 0,
+          "second_observation_at_plus_one": 0,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 0
+        },
+        "cv_iou": {
+          "first_observed_ids": 0,
+          "confirmed_by_second_observation": 0,
+          "second_observation_at_plus_one": 0,
+          "second_observation_at_plus_two": 0,
+          "no_confirmation_by_deadline": 0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "transport": {
+      "stationary": {
+        "first_observed_ids": 77,
+        "confirmed_by_second_observation": 29,
+        "second_observation_at_plus_one": 25,
+        "second_observation_at_plus_two": 4,
+        "no_confirmation_by_deadline": 48
+      },
+      "cv_iou": {
+        "first_observed_ids": 70,
+        "confirmed_by_second_observation": 24,
+        "second_observation_at_plus_one": 20,
+        "second_observation_at_plus_two": 4,
+        "no_confirmation_by_deadline": 46
+      }
+    },
+    "mog2": {
+      "stationary": {
+        "first_observed_ids": 115,
+        "confirmed_by_second_observation": 89,
+        "second_observation_at_plus_one": 86,
+        "no_confirmation_by_deadline": 26,
+        "second_observation_at_plus_two": 3
+      },
+      "cv_iou": {
+        "first_observed_ids": 115,
+        "confirmed_by_second_observation": 90,
+        "second_observation_at_plus_one": 87,
+        "no_confirmation_by_deadline": 25,
+        "second_observation_at_plus_two": 3
+      }
+    }
+  }
+}

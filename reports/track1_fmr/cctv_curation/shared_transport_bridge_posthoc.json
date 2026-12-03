@@ -1,0 +1,594 @@
+{
+  "kind": "post_hoc_rescore_of_previously_exposed_development_prefixes",
+  "tag": "transport_bridge_fold2_v1",
+  "candidate_sha256": "d39c17f15b123330935fcb1d67b4444f70c6c75adaabe542a04be0917e604728",
+  "fit_result_sha256": "d8f56361675126ed40d4597e56c4f007c350d0f39d985a257e7707d53127e84a",
+  "bridge_receipt_sha256": "377c62d1a9e6fa487d49b5ab309c5e87fa5a6ad025cc42bdce92888d178d9d28",
+  "protocol_sha256": "4b23d7ff53982982db8619836106960a5492324817e9971642daa7599d53f42a",
+  "scoring_script_sha256": "1d40280a882343bce13b7a0e24526ab83badc4faa8aa1bbd89332c707973e5dc",
+  "transitions": 2396,
+  "pooled": {
+    "all": {
+      "probes": 2829,
+      "summed_bits": {
+        "coupled": 1546.471482596103,
+        "shared": 1505.9977264533725,
+        "persistence": 494.7662787212833,
+        "equal_stay_local_gaussian": 378.2021485879035,
+        "equal_stay_shared": 386.15896991365923
+      },
+      "bits_per_probe": {
+        "coupled": 0.5466495166476151,
+        "shared": 0.5323427806480638,
+        "persistence": 0.17489087264803227,
+        "equal_stay_local_gaussian": 0.13368757461573116,
+        "equal_stay_shared": 0.13650016610592408
+      }
+    },
+    "any_changed": {
+      "probes": 35,
+      "summed_bits": {
+        "coupled": 61.3829620768949,
+        "shared": 61.44191043015571,
+        "persistence": 288.00865416735564,
+        "equal_stay_local_gaussian": 171.44452403397668,
+        "equal_stay_shared": 179.40134535973246
+      },
+      "bits_per_probe": {
+        "coupled": 1.7537989164827115,
+        "shared": 1.755483155147306,
+        "persistence": 8.228818690495876,
+        "equal_stay_local_gaussian": 4.898414972399333,
+        "equal_stay_shared": 5.125752724563784
+      }
+    },
+    "unchanged": {
+      "probes": 2794,
+      "summed_bits": {
+        "coupled": 1485.0885205192096,
+        "shared": 1444.5558160232158,
+        "persistence": 206.75762455392535,
+        "equal_stay_local_gaussian": 206.75762455392535,
+        "equal_stay_shared": 206.75762455392535
+      },
+      "bits_per_probe": {
+        "coupled": 0.5315277453540478,
+        "shared": 0.517020692921695,
+        "persistence": 0.07400058144378144,
+        "equal_stay_local_gaussian": 0.07400058144378144,
+        "equal_stay_shared": 0.07400058144378144
+      }
+    },
+    "source_only_changed": {
+      "probes": 18,
+      "summed_bits": {
+        "coupled": 33.561612647228834,
+        "shared": 33.63358242153939,
+        "persistence": 148.11873642892584,
+        "equal_stay_local_gaussian": 88.38328217223759,
+        "equal_stay_shared": 92.27895389279381
+      },
+      "bits_per_probe": {
+        "coupled": 1.8645340359571574,
+        "shared": 1.868532356752188,
+        "persistence": 8.22881869049588,
+        "equal_stay_local_gaussian": 4.910182342902088,
+        "equal_stay_shared": 5.126608549599656
+      }
+    },
+    "destination_only_changed": {
+      "probes": 17,
+      "summed_bits": {
+        "coupled": 27.821349429666075,
+        "shared": 27.808328008616325,
+        "persistence": 139.88991773842997,
+        "equal_stay_local_gaussian": 83.06124186173909,
+        "equal_stay_shared": 87.12239146693872
+      },
+      "bits_per_probe": {
+        "coupled": 1.6365499664509455,
+        "shared": 1.6357840005068427,
+        "persistence": 8.228818690495881,
+        "equal_stay_local_gaussian": 4.885955403631711,
+        "equal_stay_shared": 5.124846556878748
+      }
+    },
+    "both_changed": {
+      "probes": 0,
+      "summed_bits": {
+        "coupled": 0,
+        "shared": 0,
+        "persistence": 0,
+        "equal_stay_local_gaussian": 0,
+        "equal_stay_shared": 0
+      },
+      "bits_per_probe": {
+        "coupled": null,
+        "shared": null,
+        "persistence": null,
+        "equal_stay_local_gaussian": null,
+        "equal_stay_shared": null
+      }
+    }
+  },
+  "by_camera": {
+    "G328": {
+      "all": {
+        "probes": 262,
+        "summed_bits": {
+          "coupled": 123.71089897554593,
+          "shared": 118.52512077377908,
+          "persistence": 27.54297044732158,
+          "equal_stay_local_gaussian": 24.034979192935296,
+          "equal_stay_shared": 24.225159723827943
+        },
+        "bits_per_probe": {
+          "coupled": 0.4721790037234577,
+          "shared": 0.45238595715182855,
+          "persistence": 0.10512584140199076,
+          "equal_stay_local_gaussian": 0.09173656180509655,
+          "equal_stay_shared": 0.09246244169399978
+        }
+      },
+      "any_changed": {
+        "probes": 1,
+        "summed_bits": {
+          "coupled": 1.3201520038048031,
+          "shared": 1.3068842111248107,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "equal_stay_shared": 4.911007967002243
+        },
+        "bits_per_probe": {
+          "coupled": 1.3201520038048031,
+          "shared": 1.3068842111248107,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "equal_stay_shared": 4.911007967002243
+        }
+      },
+      "unchanged": {
+        "probes": 261,
+        "summed_bits": {
+          "coupled": 122.39074697174111,
+          "shared": 117.21823656265427,
+          "persistence": 19.314151756825698,
+          "equal_stay_local_gaussian": 19.314151756825698,
+          "equal_stay_shared": 19.314151756825698
+        },
+        "bits_per_probe": {
+          "coupled": 0.468930065025828,
+          "shared": 0.449112017481434,
+          "persistence": 0.07400058144377662,
+          "equal_stay_local_gaussian": 0.07400058144377662,
+          "equal_stay_shared": 0.07400058144377662
+        }
+      },
+      "source_only_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "coupled": 0,
+          "shared": 0,
+          "persistence": 0,
+          "equal_stay_local_gaussian": 0,
+          "equal_stay_shared": 0
+        },
+        "bits_per_probe": {
+          "coupled": null,
+          "shared": null,
+          "persistence": null,
+          "equal_stay_local_gaussian": null,
+          "equal_stay_shared": null
+        }
+      },
+      "destination_only_changed": {
+        "probes": 1,
+        "summed_bits": {
+          "coupled": 1.3201520038048031,
+          "shared": 1.3068842111248107,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "equal_stay_shared": 4.911007967002243
+        },
+        "bits_per_probe": {
+          "coupled": 1.3201520038048031,
+          "shared": 1.3068842111248107,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "equal_stay_shared": 4.911007967002243
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "coupled": 0,
+          "shared": 0,
+          "persistence": 0,
+          "equal_stay_local_gaussian": 0,
+          "equal_stay_shared": 0
+        },
+        "bits_per_probe": {
+          "coupled": null,
+          "shared": null,
+          "persistence": null,
+          "equal_stay_local_gaussian": null,
+          "equal_stay_shared": null
+        }
+      }
+    },
+    "G423": {
+      "all": {
+        "probes": 404,
+        "summed_bits": {
+          "coupled": 140.48130325615003,
+          "shared": 133.55679103368442,
+          "persistence": 46.20587112138995,
+          "equal_stay_local_gaussian": 39.28849045649944,
+          "equal_stay_shared": 39.71157548393893
+        },
+        "bits_per_probe": {
+          "coupled": 0.3477259981587872,
+          "shared": 0.33058611642001096,
+          "persistence": 0.11437096812225235,
+          "equal_stay_local_gaussian": 0.09724873875371148,
+          "equal_stay_shared": 0.09829597892064092
+        }
+      },
+      "any_changed": {
+        "probes": 2,
+        "summed_bits": {
+          "coupled": 3.092472100913376,
+          "shared": 3.004664760356037,
+          "persistence": 16.45763738099176,
+          "equal_stay_local_gaussian": 9.540256716101249,
+          "equal_stay_shared": 9.963341743540738
+        },
+        "bits_per_probe": {
+          "coupled": 1.546236050456688,
+          "shared": 1.5023323801780184,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.770128358050624,
+          "equal_stay_shared": 4.981670871770369
+        }
+      },
+      "unchanged": {
+        "probes": 402,
+        "summed_bits": {
+          "coupled": 137.3888311552367,
+          "shared": 130.5521262733284,
+          "persistence": 29.748233740398188,
+          "equal_stay_local_gaussian": 29.748233740398188,
+          "equal_stay_shared": 29.748233740398188
+        },
+        "bits_per_probe": {
+          "coupled": 0.34176326158019077,
+          "shared": 0.3247565330182299,
+          "persistence": 0.07400058144377658,
+          "equal_stay_local_gaussian": 0.07400058144377658,
+          "equal_stay_shared": 0.07400058144377658
+        }
+      },
+      "source_only_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "coupled": 0,
+          "shared": 0,
+          "persistence": 0,
+          "equal_stay_local_gaussian": 0,
+          "equal_stay_shared": 0
+        },
+        "bits_per_probe": {
+          "coupled": null,
+          "shared": null,
+          "persistence": null,
+          "equal_stay_local_gaussian": null,
+          "equal_stay_shared": null
+        }
+      },
+      "destination_only_changed": {
+        "probes": 2,
+        "summed_bits": {
+          "coupled": 3.092472100913376,
+          "shared": 3.004664760356037,
+          "persistence": 16.45763738099176,
+          "equal_stay_local_gaussian": 9.540256716101249,
+          "equal_stay_shared": 9.963341743540738
+        },
+        "bits_per_probe": {
+          "coupled": 1.546236050456688,
+          "shared": 1.5023323801780184,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.770128358050624,
+          "equal_stay_shared": 4.981670871770369
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "coupled": 0,
+          "shared": 0,
+          "persistence": 0,
+          "equal_stay_local_gaussian": 0,
+          "equal_stay_shared": 0
+        },
+        "bits_per_probe": {
+          "coupled": null,
+          "shared": null,
+          "persistence": null,
+          "equal_stay_local_gaussian": null,
+          "equal_stay_shared": null
+        }
+      }
+    },
+    "G476": {
+      "all": {
+        "probes": 239,
+        "summed_bits": {
+          "coupled": 162.66722459163532,
+          "shared": 163.08458469457034,
+          "persistence": 188.937319255158,
+          "equal_stay_local_gaussian": 114.74850847435192,
+          "equal_stay_shared": 120.87425271353369
+        },
+        "bits_per_probe": {
+          "coupled": 0.6806160024754616,
+          "shared": 0.6823622790567797,
+          "persistence": 0.7905327165487782,
+          "equal_stay_local_gaussian": 0.4801192823194641,
+          "equal_stay_shared": 0.5057500113536975
+        }
+      },
+      "any_changed": {
+        "probes": 21,
+        "summed_bits": {
+          "coupled": 37.89260706455906,
+          "shared": 38.16660085285904,
+          "persistence": 172.80519250041345,
+          "equal_stay_local_gaussian": 98.61638171960777,
+          "equal_stay_shared": 104.74212595878939
+        },
+        "bits_per_probe": {
+          "coupled": 1.804409860217098,
+          "shared": 1.8174571834694782,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.69601817712418,
+          "equal_stay_shared": 4.987720283751876
+        }
+      },
+      "unchanged": {
+        "probes": 218,
+        "summed_bits": {
+          "coupled": 124.77461752707622,
+          "shared": 124.9179838417112,
+          "persistence": 16.132126754743307,
+          "equal_stay_local_gaussian": 16.132126754743307,
+          "equal_stay_shared": 16.132126754743307
+        },
+        "bits_per_probe": {
+          "coupled": 0.5723606308581478,
+          "shared": 0.5730182745032624,
+          "persistence": 0.07400058144377664,
+          "equal_stay_local_gaussian": 0.07400058144377664,
+          "equal_stay_shared": 0.07400058144377664
+        }
+      },
+      "source_only_changed": {
+        "probes": 13,
+        "summed_bits": {
+          "coupled": 25.830039731658573,
+          "shared": 25.903958788996505,
+          "persistence": 106.97464297644646,
+          "equal_stay_local_gaussian": 62.798388078344765,
+          "equal_stay_shared": 66.23353085622946
+        },
+        "bits_per_probe": {
+          "coupled": 1.9869261332045056,
+          "shared": 1.9926122145381926,
+          "persistence": 8.228818690495881,
+          "equal_stay_local_gaussian": 4.8306452367957515,
+          "equal_stay_shared": 5.094886988940728
+        }
+      },
+      "destination_only_changed": {
+        "probes": 8,
+        "summed_bits": {
+          "coupled": 12.06256733290048,
+          "shared": 12.262642063862536,
+          "persistence": 65.83054952396704,
+          "equal_stay_local_gaussian": 35.81799364126302,
+          "equal_stay_shared": 38.50859510255994
+        },
+        "bits_per_probe": {
+          "coupled": 1.50782091661256,
+          "shared": 1.532830257982817,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 4.477249205157878,
+          "equal_stay_shared": 4.813574387819992
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "coupled": 0,
+          "shared": 0,
+          "persistence": 0,
+          "equal_stay_local_gaussian": 0,
+          "equal_stay_shared": 0
+        },
+        "bits_per_probe": {
+          "coupled": null,
+          "shared": null,
+          "persistence": null,
+          "equal_stay_local_gaussian": null,
+          "equal_stay_shared": null
+        }
+      }
+    },
+    "G505": {
+      "all": {
+        "probes": 1924,
+        "summed_bits": {
+          "coupled": 1119.6120557727716,
+          "shared": 1090.8312299513384,
+          "persistence": 232.08011789740974,
+          "equal_stay_local_gaussian": 200.1301704641119,
+          "equal_stay_shared": 201.34798199235405
+        },
+        "bits_per_probe": {
+          "coupled": 0.581918947906846,
+          "shared": 0.5669600987273069,
+          "persistence": 0.12062376190094061,
+          "equal_stay_local_gaussian": 0.10401776011648227,
+          "equal_stay_shared": 0.10465071829124431
+        }
+      },
+      "any_changed": {
+        "probes": 11,
+        "summed_bits": {
+          "coupled": 19.077730907617667,
+          "shared": 18.963760605815825,
+          "persistence": 90.51700559545469,
+          "equal_stay_local_gaussian": 58.56705816215804,
+          "equal_stay_shared": 59.78486969040012
+        },
+        "bits_per_probe": {
+          "coupled": 1.734339173419788,
+          "shared": 1.7239782368923477,
+          "persistence": 8.228818690495881,
+          "equal_stay_local_gaussian": 5.32427801474164,
+          "equal_stay_shared": 5.434988153672738
+        }
+      },
+      "unchanged": {
+        "probes": 1913,
+        "summed_bits": {
+          "coupled": 1100.534324865154,
+          "shared": 1071.8674693455234,
+          "persistence": 141.56311230195197,
+          "equal_stay_local_gaussian": 141.56311230195197,
+          "equal_stay_shared": 141.56311230195197
+        },
+        "bits_per_probe": {
+          "coupled": 0.5752923810063534,
+          "shared": 0.5603070932281878,
+          "persistence": 0.07400058144378044,
+          "equal_stay_local_gaussian": 0.07400058144378044,
+          "equal_stay_shared": 0.07400058144378044
+        }
+      },
+      "source_only_changed": {
+        "probes": 5,
+        "summed_bits": {
+          "coupled": 7.731572915570257,
+          "shared": 7.729623632542882,
+          "persistence": 41.144093452479396,
+          "equal_stay_local_gaussian": 25.584894093892824,
+          "equal_stay_shared": 26.045423036564337
+        },
+        "bits_per_probe": {
+          "coupled": 1.5463145831140515,
+          "shared": 1.5459247265085765,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 5.1169788187785645,
+          "equal_stay_shared": 5.209084607312867
+        }
+      },
+      "destination_only_changed": {
+        "probes": 6,
+        "summed_bits": {
+          "coupled": 11.346157992047411,
+          "shared": 11.23413697327294,
+          "persistence": 49.372912142975274,
+          "equal_stay_local_gaussian": 32.98216406826522,
+          "equal_stay_shared": 33.739446653835785
+        },
+        "bits_per_probe": {
+          "coupled": 1.891026332007902,
+          "shared": 1.8723561622121567,
+          "persistence": 8.22881869049588,
+          "equal_stay_local_gaussian": 5.49702734471087,
+          "equal_stay_shared": 5.623241108972631
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "coupled": 0,
+          "shared": 0,
+          "persistence": 0,
+          "equal_stay_local_gaussian": 0,
+          "equal_stay_shared": 0
+        },
+        "bits_per_probe": {
+          "coupled": null,
+          "shared": null,
+          "persistence": null,
+          "equal_stay_local_gaussian": null,
+          "equal_stay_shared": null
+        }
+      }
+    }
+  },
+  "camera_macro": {
+    "all": {
+      "cameras": 4,
+      "bits_per_probe": {
+        "coupled": 0.5206099880661381,
+        "shared": 0.5080736128389816,
+        "persistence": 0.2826633219934905,
+        "equal_stay_local_gaussian": 0.19328058574868862,
+        "equal_stay_shared": 0.20028978756489563
+      }
+    },
+    "any_changed": {
+      "cameras": 4,
+      "bits_per_probe": {
+        "coupled": 1.6012842719745943,
+        "shared": 1.5876630029161638,
+        "persistence": 8.22881869049588,
+        "equal_stay_local_gaussian": 4.877812996506511,
+        "equal_stay_shared": 5.078846819049307
+      }
+    },
+    "unchanged": {
+      "cameras": 4,
+      "bits_per_probe": {
+        "coupled": 0.48958658461763,
+        "shared": 0.47679847955777854,
+        "persistence": 0.07400058144377757,
+        "equal_stay_local_gaussian": 0.07400058144377757,
+        "equal_stay_shared": 0.07400058144377757
+      }
+    },
+    "source_only_changed": {
+      "cameras": 2,
+      "bits_per_probe": {
+        "coupled": 1.7666203581592785,
+        "shared": 1.7692684705233845,
+        "persistence": 8.228818690495881,
+        "equal_stay_local_gaussian": 4.973812027787158,
+        "equal_stay_shared": 5.151985798126798
+      }
+    },
+    "destination_only_changed": {
+      "cameras": 4,
+      "bits_per_probe": {
+        "coupled": 1.5663088257204882,
+        "shared": 1.5536007528744507,
+        "persistence": 8.22881869049588,
+        "equal_stay_local_gaussian": 4.866308086007242,
+        "equal_stay_shared": 5.082373583891309
+      }
+    },
+    "both_changed": {
+      "cameras": 0,
+      "bits_per_probe": {
+        "coupled": null,
+        "shared": null,
+        "persistence": null,
+        "equal_stay_local_gaussian": null,
+        "equal_stay_shared": null
+      }
+    }
+  }
+}

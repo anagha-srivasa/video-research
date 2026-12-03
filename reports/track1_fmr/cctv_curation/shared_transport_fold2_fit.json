@@ -1,0 +1,240 @@
+{
+  "kind": "fit_side_development_diagnostic",
+  "protocol_sha256": "efbf78027a3f7931cf347cbe832edda1d1db185e3f0dc5595a40334ccebac2dd",
+  "candidate_sha256": "d39c17f15b123330935fcb1d67b4444f70c6c75adaabe542a04be0917e604728",
+  "benchmark_sha256": "c4a46918b77b1184c8e173412909ff7258474c5c9b65148f5ec64e04f6661547",
+  "params": {
+    "motion_prob": 0.2,
+    "sigma_adv": 16.0,
+    "sigma_bg": 16.0,
+    "sigma_stay": 10.0
+  },
+  "timing": "One interleaved model-only pass; reversed order on odd frames; first five excluded",
+  "clips": [
+    {
+      "id": "2018-03-05.10-40-00.10-45-00.hospital.G479",
+      "native_wh": [
+        352,
+        240
+      ],
+      "frames": 120,
+      "transitions": 119,
+      "probes": 3,
+      "changed": 0,
+      "totals": {
+        "original": 2.2739740130637784,
+        "shared": 2.3123938880874313
+      },
+      "changed_bits": {
+        "original": 0.0,
+        "shared": 0.0
+      },
+      "bits_per_probe": {
+        "original": 0.7579913376879261,
+        "shared": 0.7707979626958105
+      },
+      "births": {
+        "original": 0,
+        "shared": 0
+      },
+      "timed_frames": 115,
+      "latency_ms": {
+        "original": {
+          "p50": 3.566583,
+          "p95": 6.960124899999999,
+          "p99": 9.56450548,
+          "max": 9.979833
+        },
+        "shared": {
+          "p50": 1.887334,
+          "p95": 4.134941999999999,
+          "p99": 5.39712274,
+          "max": 5.687375
+        }
+      },
+      "paired_median_shared_minus_original_ms": -1.713,
+      "media_sha256": "3009364a5bc393c49c4ef90092baf80cca1d66d673146d633723e2343e95c7d4",
+      "timeline_sha256": "2ca3603e91933b3c0138e9476aa8838b57a391cef7cac03bf63cc4e983e4c1af"
+    },
+    {
+      "id": "2018-03-07.17-00-00.17-05-00.bus.G331",
+      "native_wh": [
+        1920,
+        1080
+      ],
+      "frames": 120,
+      "transitions": 119,
+      "probes": 110,
+      "changed": 2,
+      "totals": {
+        "original": 37.443185593583586,
+        "shared": 35.70944434705269
+      },
+      "changed_bits": {
+        "original": 5.3392175768851065,
+        "shared": 3.627968344155243
+      },
+      "bits_per_probe": {
+        "original": 0.34039259630530533,
+        "shared": 0.32463131224593356
+      },
+      "births": {
+        "original": 4,
+        "shared": 4
+      },
+      "timed_frames": 115,
+      "latency_ms": {
+        "original": {
+          "p50": 8.479916,
+          "p95": 12.099783299999999,
+          "p99": 13.30202386,
+          "max": 13.623083
+        },
+        "shared": {
+          "p50": 4.975292,
+          "p95": 6.4768832,
+          "p99": 6.87868612,
+          "max": 7.006041
+        }
+      },
+      "paired_median_shared_minus_original_ms": -3.5502080000000005,
+      "media_sha256": "de105e01d95944259d2a6007799bc8fc1c12cec0555b07b885706bb0861ff35e",
+      "timeline_sha256": "61a55e8ebec921137755b37bfbd9e8fd233fab16d1248a46f9e0bf04ba6babd4"
+    },
+    {
+      "id": "2018-03-07.17-25-01.17-30-01.hospital.G436",
+      "native_wh": [
+        1920,
+        1080
+      ],
+      "frames": 120,
+      "transitions": 119,
+      "probes": 99,
+      "changed": 27,
+      "totals": {
+        "original": 122.83750546250954,
+        "shared": 100.20214149232368
+      },
+      "changed_bits": {
+        "original": 92.37833745290945,
+        "shared": 70.06499536629504
+      },
+      "bits_per_probe": {
+        "original": 1.2407828834596923,
+        "shared": 1.0121428433568047
+      },
+      "births": {
+        "original": 5,
+        "shared": 5
+      },
+      "timed_frames": 115,
+      "latency_ms": {
+        "original": {
+          "p50": 10.521791,
+          "p95": 14.8207332,
+          "p99": 15.50077388,
+          "max": 18.47775
+        },
+        "shared": {
+          "p50": 5.786667,
+          "p95": 7.8820751,
+          "p99": 8.35887388,
+          "max": 10.251833
+        }
+      },
+      "paired_median_shared_minus_original_ms": -4.700042000000001,
+      "media_sha256": "ffdf61499fe523386254bec83028f64514d56748a5e18c511865c5898a4b922c",
+      "timeline_sha256": "d3b713d10f6e200aa6cb50c2be976a97a33f8a9da7117d25f19b8f05f48631d6"
+    },
+    {
+      "id": "2018-03-11.16-30-00.16-35-00.school.G299",
+      "native_wh": [
+        1920,
+        1080
+      ],
+      "frames": 120,
+      "transitions": 119,
+      "probes": 82,
+      "changed": 4,
+      "totals": {
+        "original": 35.569978556622885,
+        "shared": 34.98256342649411
+      },
+      "changed_bits": {
+        "original": 7.990560324017098,
+        "shared": 7.990560324017098
+      },
+      "bits_per_probe": {
+        "original": 0.43378022630027907,
+        "shared": 0.4266166271523672
+      },
+      "births": {
+        "original": 3,
+        "shared": 3
+      },
+      "timed_frames": 115,
+      "latency_ms": {
+        "original": {
+          "p50": 9.169875,
+          "p95": 13.0136919,
+          "p99": 22.280355259999997,
+          "max": 23.3405
+        },
+        "shared": {
+          "p50": 5.578208,
+          "p95": 7.312878899999999,
+          "p99": 11.54755024,
+          "max": 12.007542
+        }
+      },
+      "paired_median_shared_minus_original_ms": -3.6680010000000003,
+      "media_sha256": "f194028518fda0652e07d92910a56c8d43d086aa6bef9185d9af52738eb906db",
+      "timeline_sha256": "af1635936347437dc339613570bb0f91a20510c1be2b504ebdcb7e8d4eefc72e"
+    },
+    {
+      "id": "2018-03-11.17-10-00.17-15-00.school.G639",
+      "native_wh": [
+        1072,
+        1920
+      ],
+      "frames": 120,
+      "transitions": 119,
+      "probes": 53,
+      "changed": 0,
+      "totals": {
+        "original": 46.785217189091874,
+        "shared": 45.51989266331363
+      },
+      "changed_bits": {
+        "original": 0.0,
+        "shared": 0.0
+      },
+      "bits_per_probe": {
+        "original": 0.8827399469639976,
+        "shared": 0.8588658993078043
+      },
+      "births": {
+        "original": 2,
+        "shared": 2
+      },
+      "timed_frames": 115,
+      "latency_ms": {
+        "original": {
+          "p50": 11.766375,
+          "p95": 17.1192457,
+          "p99": 18.55928526,
+          "max": 23.956334
+        },
+        "shared": {
+          "p50": 6.835375,
+          "p95": 9.183316699999999,
+          "p99": 9.79814024,
+          "max": 17.058459
+        }
+      },
+      "paired_median_shared_minus_original_ms": -5.019832,
+      "media_sha256": "38fae02bcc5ef09f6a8a0196a975557cda676589193c3688e4cc4c7afd49932a",
+      "timeline_sha256": "2461fd2a285ce8b23406940ad683fe94fd77bc720eb45f6b700c2322f0d109e6"
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "kind": "fit_only_one_frame_photometric_diagnostic",
+  "protocol_sha256": "efbf78027a3f7931cf347cbe832edda1d1db185e3f0dc5595a40334ccebac2dd",
+  "script_sha256": "02d829908a9ce1ea26f75c00b45637d8cf75fd58183e3137ad586852a6bb8b3e",
+  "frames_per_camera": 120,
+  "transitions": 595,
+  "synthetic": {
+    "known_velocity_px": [
+      0.5,
+      0
+    ],
+    "patch_mae": {
+      "stay": 2.0,
+      "integer": 2.0,
+      "forward": 0.0,
+      "reverse": 4.0
+    },
+    "indistinguishable_static_illumination_step": -2,
+    "common_border_check": true
+  },
+  "units": "Native luma levels (77R+150G+29B)/256; each nominated patch is equally weighted.",
+  "selection": "All nominated pairs. Whole destination patch dropped if any donor footprint leaves image; source scored separately when tracker marks background known.",
+  "mixture": "LOFO pooled least squares for fraction in [0,1] of signed predicted mean-luma change; forward and reverse fitted separately on four other fit cameras.",
+  "gradient": "Patch RMS gradient below 2 levels/pixel is weak. Otherwise aligned if at least half gradient energy is parallel to velocity; patches under two pixels wide or tall are narrow.",
+  "pooled": {
+    "nominated": 347,
+    "destination_valid": 327,
+    "border_exclusions": 20,
+    "identical_native_rgb_destination_crops": 91,
+    "destination_pixels": 19055,
+    "patch_mean_mae": {
+      "stay": 4.668676429610211,
+      "integer": 13.615014195665006,
+      "forward": 13.11862666022387,
+      "reverse": 14.358393715827784,
+      "mixture_forward": 6.045690904486264,
+      "mixture_reverse": 5.156676610966806
+    },
+    "mean_of_patch_pixel_mae": {
+      "stay": 7.2106107593885485,
+      "integer": 25.030830980118306,
+      "forward": 23.943155832840493,
+      "reverse": 25.08677629400734
+    },
+    "source_known": 123,
+    "source_unknown": 224,
+    "source_patch_mean_mae": {
+      "stay": 8.244464907935159,
+      "background": 15.36836652228022
+    }
+  },
+  "posthoc_repeated_native_rgb_transitions_by_camera": {
+    "G479": 0,
+    "G331": 0,
+    "G436": 0,
+    "G299": 0,
+    "G639": 0
+  },
+  "posthoc_by_identical_full_rgb": {
+    "True": {
+      "nominated": 0,
+      "destination_valid": 0,
+      "border_exclusions": 0,
+      "identical_native_rgb_destination_crops": 0,
+      "destination_pixels": 0,
+      "patch_mean_mae": null,
+      "mean_of_patch_pixel_mae": null,
+      "source_known": 0,
+      "source_unknown": 0,
+      "source_patch_mean_mae": null
+    },
+    "False": {
+      "nominated": 347,
+      "destination_valid": 327,
+      "border_exclusions": 20,
+      "identical_native_rgb_destination_crops": 91,
+      "destination_pixels": 19055,
+      "patch_mean_mae": {
+        "stay": 4.668676429610211,
+        "integer": 13.615014195665006,
+        "forward": 13.11862666022387,
+        "reverse": 14.358393715827784,
+        "mixture_forward": 6.045690904486264,
+        "mixture_reverse": 5.156676610966806
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 7.2106107593885485,
+        "integer": 25.030830980118306,
+        "forward": 23.943155832840493,
+        "reverse": 25.08677629400734
+      },
+      "source_known": 123,
+      "source_unknown": 224,
+      "source_patch_mean_mae": {
+        "stay": 8.244464907935159,
+        "background": 15.36836652228022
+      }
+    }
+  },
+  "by_camera": {
+    "G479": {
+      "clip": "2018-03-05.10-40-00.10-45-00.hospital.G479",
+      "mixed_on_other_fit_cameras": {
+        "forward": 0.17148291435971993,
+        "reverse": 0.07396817386256037
+      },
+      "nominated": 3,
+      "destination_valid": 3,
+      "border_exclusions": 0,
+      "identical_native_rgb_destination_crops": 3,
+      "destination_pixels": 12,
+      "patch_mean_mae": {
+        "stay": 0.0,
+        "integer": 10.833333333333334,
+        "forward": 10.833333333333334,
+        "reverse": 6.083333333333333,
+        "mixture_forward": 1.8577315722302974,
+        "mixture_reverse": 0.4499730576639062
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 0.0,
+        "integer": 10.833333333333334,
+        "forward": 10.833333333333334,
+        "reverse": 6.416666666666667
+      },
+      "source_known": 0,
+      "source_unknown": 3,
+      "source_patch_mean_mae": null
+    },
+    "G331": {
+      "clip": "2018-03-07.17-00-00.17-05-00.bus.G331",
+      "mixed_on_other_fit_cameras": {
+        "forward": 0.20294752409597078,
+        "reverse": 0.08965562291276569
+      },
+      "nominated": 110,
+      "destination_valid": 109,
+      "border_exclusions": 1,
+      "identical_native_rgb_destination_crops": 18,
+      "destination_pixels": 4654,
+      "patch_mean_mae": {
+        "stay": 2.9152853889070918,
+        "integer": 10.120904424434563,
+        "forward": 9.727269811763714,
+        "reverse": 8.090332530074472,
+        "mixture_forward": 3.829738862975493,
+        "mixture_reverse": 3.2929048473681433
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 4.609018139741512,
+        "integer": 15.077973315882664,
+        "forward": 14.585485621648264,
+        "reverse": 14.297647568893902
+      },
+      "source_known": 18,
+      "source_unknown": 92,
+      "source_patch_mean_mae": {
+        "stay": 2.9065732950498573,
+        "background": 15.175333046013135
+      }
+    },
+    "G436": {
+      "clip": "2018-03-07.17-25-01.17-30-01.hospital.G436",
+      "mixed_on_other_fit_cameras": {
+        "forward": 0.03523322476999428,
+        "reverse": 0.0
+      },
+      "nominated": 99,
+      "destination_valid": 93,
+      "border_exclusions": 6,
+      "identical_native_rgb_destination_crops": 18,
+      "destination_pixels": 6427,
+      "patch_mean_mae": {
+        "stay": 10.755912690207046,
+        "integer": 13.486029498023655,
+        "forward": 12.666722949491746,
+        "reverse": 23.974103991421234,
+        "mixture_forward": 10.49652186284895,
+        "mixture_reverse": 10.755912690207046
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 15.615869756177213,
+        "integer": 25.97884523581246,
+        "forward": 24.77996801242792,
+        "reverse": 34.17750400224016
+      },
+      "source_known": 62,
+      "source_unknown": 37,
+      "source_patch_mean_mae": {
+        "stay": 15.439213378213896,
+        "background": 19.743574206754037
+      }
+    },
+    "G299": {
+      "clip": "2018-03-11.16-30-00.16-35-00.school.G299",
+      "mixed_on_other_fit_cameras": {
+        "forward": 0.26771783699589935,
+        "reverse": 0.10765207846312896
+      },
+      "nominated": 82,
+      "destination_valid": 75,
+      "border_exclusions": 7,
+      "identical_native_rgb_destination_crops": 29,
+      "destination_pixels": 4369,
+      "patch_mean_mae": {
+        "stay": 2.6554323767017123,
+        "integer": 19.87399950044169,
+        "forward": 19.425803198555176,
+        "reverse": 16.669922205118574,
+        "mixture_forward": 6.342440138949735,
+        "mixture_reverse": 3.942987294082195
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 5.029213869875784,
+        "integer": 38.190411434117095,
+        "forward": 36.458808187903855,
+        "reverse": 32.51748579306487
+      },
+      "source_known": 5,
+      "source_unknown": 77,
+      "source_patch_mean_mae": {
+        "stay": 0.03544921875000229,
+        "background": 10.033664021492005
+      }
+    },
+    "G639": {
+      "clip": "2018-03-11.17-10-00.17-15-00.school.G639",
+      "mixed_on_other_fit_cameras": {
+        "forward": 0.18165247092102213,
+        "reverse": 0.07607885073450452
+      },
+      "nominated": 53,
+      "destination_valid": 47,
+      "border_exclusions": 6,
+      "identical_native_rgb_destination_crops": 23,
+      "destination_pixels": 3593,
+      "patch_mean_mae": {
+        "stay": 0.20071865212303075,
+        "integer": 12.163411784463042,
+        "forward": 11.95910711099127,
+        "reverse": 6.707716227904254,
+        "mixture_forward": 2.171630879144809,
+        "mixture_reverse": 0.6368675958426914
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 0.5536130536822442,
+        "integer": 26.144024991024136,
+        "forward": 24.854178411289265,
+        "reverse": 21.454530988143897
+      },
+      "source_known": 38,
+      "source_unknown": 15,
+      "source_patch_mean_mae": {
+        "stay": 0.11427339005566832,
+        "background": 9.02324122331633
+      }
+    }
+  },
+  "destination_by_gradient": {
+    "weak_texture": {
+      "nominated": 43,
+      "destination_valid": 43,
+      "border_exclusions": 0,
+      "identical_native_rgb_destination_crops": 19,
+      "destination_pixels": 2051,
+      "patch_mean_mae": {
+        "stay": 0.38362926612813064,
+        "integer": 5.0875752603667515,
+        "forward": 5.011577251431609,
+        "reverse": 1.289272703465873,
+        "mixture_forward": 1.3163241694629253,
+        "mixture_reverse": 0.44998303671545153
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 0.6544140916163536,
+        "integer": 5.64001835370147,
+        "forward": 5.478204143155461,
+        "reverse": 1.7460851938018118
+      },
+      "source_known": 6,
+      "source_unknown": 37,
+      "source_patch_mean_mae": {
+        "stay": 3.4821255675747853,
+        "background": 19.1249074397943
+      }
+    },
+    "aligned": {
+      "nominated": 127,
+      "destination_valid": 127,
+      "border_exclusions": 0,
+      "identical_native_rgb_destination_crops": 24,
+      "destination_pixels": 7829,
+      "patch_mean_mae": {
+        "stay": 7.065335178439609,
+        "integer": 19.332627261337493,
+        "forward": 18.399763691519336,
+        "reverse": 23.43040854789324,
+        "mixture_forward": 8.455517475968849,
+        "mixture_reverse": 7.790300512416531
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 10.139925308361768,
+        "integer": 34.46146873164949,
+        "forward": 32.58128004120624,
+        "reverse": 35.6115616786981
+      },
+      "source_known": 55,
+      "source_unknown": 72,
+      "source_patch_mean_mae": {
+        "stay": 8.321065456028347,
+        "background": 17.660839936627493
+      }
+    },
+    "transverse": {
+      "nominated": 157,
+      "destination_valid": 157,
+      "border_exclusions": 0,
+      "identical_native_rgb_destination_crops": 48,
+      "destination_pixels": 9175,
+      "patch_mean_mae": {
+        "stay": 3.903589594759231,
+        "integer": 11.325479258578508,
+        "forward": 11.067026160883378,
+        "reverse": 10.599325689453575,
+        "mixture_forward": 5.391645012943051,
+        "mixture_reverse": 4.315387363888418
+      },
+      "mean_of_patch_pixel_mae": {
+        "stay": 6.636684065086672,
+        "integer": 22.713085429108517,
+        "forward": 22.012908369108047,
+        "reverse": 22.96576975549212
+      },
+      "source_known": 49,
+      "source_unknown": 108,
+      "source_patch_mean_mae": {
+        "stay": 9.340256519639391,
+        "background": 10.451758319300751
+      }
+    },
+    "narrow": {
+      "nominated": 0,
+      "destination_valid": 0,
+      "border_exclusions": 0,
+      "identical_native_rgb_destination_crops": 0,
+      "destination_pixels": 0,
+      "patch_mean_mae": null,
+      "mean_of_patch_pixel_mae": null,
+      "source_known": 0,
+      "source_unknown": 0,
+      "source_patch_mean_mae": null
+    }
+  }
+}

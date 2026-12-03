@@ -1,0 +1,1086 @@
+{
+  "tag": "transport_bridge_fold2_v1",
+  "persistence_probability": 0.95,
+  "local_gaussian": {
+    "sigma": 10.0,
+    "eps_floor": 0.001,
+    "cost_bits_per_probe": 0
+  },
+  "persistence_cost_bits_per_probe": 0,
+  "equal_stay_cost": "inherits original arm cost_bits",
+  "comparison_status": "comparator_source_frozen",
+  "comparator_sha256": "ad7a1c1e366968de0c547f9d37d5a94e4e5d691718a1c7548c6bd18c978b4256",
+  "receipt_sha256": "377c62d1a9e6fa487d49b5ab309c5e87fa5a6ad025cc42bdce92888d178d9d28",
+  "protocol_sha256": "4b23d7ff53982982db8619836106960a5492324817e9971642daa7599d53f42a",
+  "transitions": 2396,
+  "pooled": {
+    "all": {
+      "probes": 2829,
+      "summed_bits": {
+        "persistence": 494.7662787212833,
+        "local_gaussian": 1204.5393732293853,
+        "equal_stay_local_gaussian": 378.2021485879035,
+        "coupled": 1546.471482596103,
+        "wrong_source": 1606.8669722090058,
+        "independent": 1625.6186137287702,
+        "equal_stay_coupled": 386.6745966410342,
+        "equal_stay_wrong_source": 387.58074895035907,
+        "equal_stay_independent": 387.0055855446736
+      },
+      "bits_per_probe": {
+        "persistence": 0.17489087264803227,
+        "local_gaussian": 0.4257827406254455,
+        "equal_stay_local_gaussian": 0.13368757461573116,
+        "coupled": 0.5466495166476151,
+        "wrong_source": 0.5679982227674111,
+        "independent": 0.5746265866839061,
+        "equal_stay_coupled": 0.13668243076742106,
+        "equal_stay_wrong_source": 0.13700273911288763,
+        "equal_stay_independent": 0.13679942931943215
+      },
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": 0.3717586439995828,
+        "coupled_minus_local_gaussian": 0.12086677602216955,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.002994856151689902,
+        "equal_stay_coupled_minus_persistence": -0.0382084418806112,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": -0.0003203083454665438,
+        "equal_stay_coupled_minus_equal_stay_independent": -0.00011699855201108717
+      }
+    },
+    "any_changed": {
+      "probes": 35,
+      "summed_bits": {
+        "persistence": 288.00865416735564,
+        "local_gaussian": 59.98198344861475,
+        "equal_stay_local_gaussian": 171.44452403397668,
+        "coupled": 61.3829620768949,
+        "wrong_source": 61.816189646795245,
+        "independent": 60.87064253562489,
+        "equal_stay_coupled": 179.9169720871073,
+        "equal_stay_wrong_source": 180.8231243964322,
+        "equal_stay_independent": 180.2479609907467
+      },
+      "bits_per_probe": {
+        "persistence": 8.228818690495876,
+        "local_gaussian": 1.7137709556747072,
+        "equal_stay_local_gaussian": 4.898414972399333,
+        "coupled": 1.7537989164827115,
+        "wrong_source": 1.7661768470512926,
+        "independent": 1.7391612153035683,
+        "equal_stay_coupled": 5.140484916774494,
+        "equal_stay_wrong_source": 5.1663749827552055,
+        "equal_stay_independent": 5.1499417425927625
+      },
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": -6.475019774013164,
+        "coupled_minus_local_gaussian": 0.04002796080800428,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.24206994437516058,
+        "equal_stay_coupled_minus_persistence": -3.088333773721381,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": -0.025890065980711696,
+        "equal_stay_coupled_minus_equal_stay_independent": -0.009456825818268401
+      }
+    },
+    "unchanged": {
+      "probes": 2794,
+      "summed_bits": {
+        "persistence": 206.75762455392535,
+        "local_gaussian": 1144.5573897807694,
+        "equal_stay_local_gaussian": 206.75762455392535,
+        "coupled": 1485.0885205192096,
+        "wrong_source": 1545.0507825622094,
+        "independent": 1564.7479711931444,
+        "equal_stay_coupled": 206.75762455392535,
+        "equal_stay_wrong_source": 206.75762455392535,
+        "equal_stay_independent": 206.75762455392535
+      },
+      "bits_per_probe": {
+        "persistence": 0.07400058144378144,
+        "local_gaussian": 0.40964831416634556,
+        "equal_stay_local_gaussian": 0.07400058144378144,
+        "coupled": 0.5315277453540478,
+        "wrong_source": 0.5529888269728738,
+        "independent": 0.5600386439488706,
+        "equal_stay_coupled": 0.07400058144378144,
+        "equal_stay_wrong_source": 0.07400058144378144,
+        "equal_stay_independent": 0.07400058144378144
+      },
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": 0.4575271639102664,
+        "coupled_minus_local_gaussian": 0.1218794311877023,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0,
+        "equal_stay_coupled_minus_persistence": 0.0,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": 0.0,
+        "equal_stay_coupled_minus_equal_stay_independent": 0.0
+      }
+    },
+    "source_only_changed": {
+      "probes": 18,
+      "summed_bits": {
+        "persistence": 148.11873642892584,
+        "local_gaussian": 33.74896374995837,
+        "equal_stay_local_gaussian": 88.38328217223759,
+        "coupled": 33.561612647228834,
+        "wrong_source": 33.08435479697185,
+        "independent": 34.00985796726425,
+        "equal_stay_coupled": 92.82416580866574,
+        "equal_stay_wrong_source": 92.72610173107059,
+        "equal_stay_independent": 93.39365415091861
+      },
+      "bits_per_probe": {
+        "persistence": 8.22881869049588,
+        "local_gaussian": 1.8749424305532427,
+        "equal_stay_local_gaussian": 4.910182342902088,
+        "coupled": 1.8645340359571574,
+        "wrong_source": 1.8380197109428806,
+        "independent": 1.889436553736903,
+        "equal_stay_coupled": 5.15689810048143,
+        "equal_stay_wrong_source": 5.1514500961705885,
+        "equal_stay_independent": 5.1885363417177
+      },
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": -6.364284654538723,
+        "coupled_minus_local_gaussian": -0.01040839459608536,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.2467157575793419,
+        "equal_stay_coupled_minus_persistence": -3.07192059001445,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": 0.005448004310841902,
+        "equal_stay_coupled_minus_equal_stay_independent": -0.031638241236270424
+      }
+    },
+    "destination_only_changed": {
+      "probes": 17,
+      "summed_bits": {
+        "persistence": 139.88991773842997,
+        "local_gaussian": 26.233019698656378,
+        "equal_stay_local_gaussian": 83.06124186173909,
+        "coupled": 27.821349429666075,
+        "wrong_source": 28.731834849823386,
+        "independent": 26.860784568360643,
+        "equal_stay_coupled": 87.09280627844157,
+        "equal_stay_wrong_source": 88.09702266536156,
+        "equal_stay_independent": 86.85430683982817
+      },
+      "bits_per_probe": {
+        "persistence": 8.228818690495881,
+        "local_gaussian": 1.5431188058033163,
+        "equal_stay_local_gaussian": 4.885955403631711,
+        "coupled": 1.6365499664509455,
+        "wrong_source": 1.690107932342552,
+        "independent": 1.5800461510800379,
+        "equal_stay_coupled": 5.1231062516730335,
+        "equal_stay_wrong_source": 5.182177803844798,
+        "equal_stay_independent": 5.109076872931069
+      },
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": -6.592268724044935,
+        "coupled_minus_local_gaussian": 0.09343116064762924,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.23715084804132236,
+        "equal_stay_coupled_minus_persistence": -3.105712438822847,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": -0.05907155217176426,
+        "equal_stay_coupled_minus_equal_stay_independent": 0.014029378741964853
+      }
+    },
+    "both_changed": {
+      "probes": 0,
+      "summed_bits": {
+        "persistence": 0,
+        "local_gaussian": 0,
+        "equal_stay_local_gaussian": 0,
+        "coupled": 0,
+        "wrong_source": 0,
+        "independent": 0,
+        "equal_stay_coupled": 0,
+        "equal_stay_wrong_source": 0,
+        "equal_stay_independent": 0
+      },
+      "bits_per_probe": {
+        "persistence": null,
+        "local_gaussian": null,
+        "equal_stay_local_gaussian": null,
+        "coupled": null,
+        "wrong_source": null,
+        "independent": null,
+        "equal_stay_coupled": null,
+        "equal_stay_wrong_source": null,
+        "equal_stay_independent": null
+      },
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": null,
+        "coupled_minus_local_gaussian": null,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+        "equal_stay_coupled_minus_persistence": null,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+        "equal_stay_coupled_minus_equal_stay_independent": null
+      }
+    }
+  },
+  "by_camera": {
+    "G328": {
+      "all": {
+        "probes": 262,
+        "summed_bits": {
+          "persistence": 27.54297044732158,
+          "local_gaussian": 90.0300049621796,
+          "equal_stay_local_gaussian": 24.034979192935296,
+          "coupled": 123.71089897554593,
+          "wrong_source": 142.99742024232253,
+          "independent": 131.50348188335204,
+          "equal_stay_coupled": 24.276499553798324,
+          "equal_stay_wrong_source": 24.396253938564335,
+          "equal_stay_independent": 24.27557172690472
+        },
+        "bits_per_probe": {
+          "persistence": 0.10512584140199076,
+          "local_gaussian": 0.34362597313809007,
+          "equal_stay_local_gaussian": 0.09173656180509655,
+          "coupled": 0.4721790037234577,
+          "wrong_source": 0.5457916803142081,
+          "independent": 0.5019216865776795,
+          "equal_stay_coupled": 0.09265839524350505,
+          "equal_stay_wrong_source": 0.09311547304795548,
+          "equal_stay_independent": 0.09265485391948367
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": 0.367053162321467,
+          "coupled_minus_local_gaussian": 0.12855303058536766,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0009218334384085032,
+          "equal_stay_coupled_minus_persistence": -0.012467446158485707,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.00045707780445042523,
+          "equal_stay_coupled_minus_equal_stay_independent": 3.541324021393297e-06
+        }
+      },
+      "any_changed": {
+        "probes": 1,
+        "summed_bits": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.3109064610419943,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "coupled": 1.3201520038048031,
+          "wrong_source": 1.436269524188968,
+          "independent": 1.3143518228359747,
+          "equal_stay_coupled": 4.962347796972624,
+          "equal_stay_wrong_source": 5.0821021817386365,
+          "equal_stay_independent": 4.961419970079022
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.3109064610419943,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "coupled": 1.3201520038048031,
+          "wrong_source": 1.436269524188968,
+          "independent": 1.3143518228359747,
+          "equal_stay_coupled": 4.962347796972624,
+          "equal_stay_wrong_source": 5.0821021817386365,
+          "equal_stay_independent": 4.961419970079022
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.908666686691077,
+          "coupled_minus_local_gaussian": 0.009245542762808867,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.24152036086302697,
+          "equal_stay_coupled_minus_persistence": -3.2664708935232554,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.1197543847660123,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.0009278268936023792
+        }
+      },
+      "unchanged": {
+        "probes": 261,
+        "summed_bits": {
+          "persistence": 19.314151756825698,
+          "local_gaussian": 88.71909850113762,
+          "equal_stay_local_gaussian": 19.314151756825698,
+          "coupled": 122.39074697174111,
+          "wrong_source": 141.56115071813358,
+          "independent": 130.18913006051608,
+          "equal_stay_coupled": 19.314151756825698,
+          "equal_stay_wrong_source": 19.314151756825698,
+          "equal_stay_independent": 19.314151756825698
+        },
+        "bits_per_probe": {
+          "persistence": 0.07400058144377662,
+          "local_gaussian": 0.3399199176288798,
+          "equal_stay_local_gaussian": 0.07400058144377662,
+          "coupled": 0.468930065025828,
+          "wrong_source": 0.5423798878089409,
+          "independent": 0.4988089274349275,
+          "equal_stay_coupled": 0.07400058144377662,
+          "equal_stay_wrong_source": 0.07400058144377662,
+          "equal_stay_independent": 0.07400058144377662
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": 0.3949294835820514,
+          "coupled_minus_local_gaussian": 0.12901014739694822,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0,
+          "equal_stay_coupled_minus_persistence": 0.0,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": 0.0,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.0
+        }
+      },
+      "source_only_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "persistence": 0,
+          "local_gaussian": 0,
+          "equal_stay_local_gaussian": 0,
+          "coupled": 0,
+          "wrong_source": 0,
+          "independent": 0,
+          "equal_stay_coupled": 0,
+          "equal_stay_wrong_source": 0,
+          "equal_stay_independent": 0
+        },
+        "bits_per_probe": {
+          "persistence": null,
+          "local_gaussian": null,
+          "equal_stay_local_gaussian": null,
+          "coupled": null,
+          "wrong_source": null,
+          "independent": null,
+          "equal_stay_coupled": null,
+          "equal_stay_wrong_source": null,
+          "equal_stay_independent": null
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": null,
+          "coupled_minus_local_gaussian": null,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+          "equal_stay_coupled_minus_persistence": null,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+          "equal_stay_coupled_minus_equal_stay_independent": null
+        }
+      },
+      "destination_only_changed": {
+        "probes": 1,
+        "summed_bits": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.3109064610419943,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "coupled": 1.3201520038048031,
+          "wrong_source": 1.436269524188968,
+          "independent": 1.3143518228359747,
+          "equal_stay_coupled": 4.962347796972624,
+          "equal_stay_wrong_source": 5.0821021817386365,
+          "equal_stay_independent": 4.961419970079022
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.3109064610419943,
+          "equal_stay_local_gaussian": 4.720827436109597,
+          "coupled": 1.3201520038048031,
+          "wrong_source": 1.436269524188968,
+          "independent": 1.3143518228359747,
+          "equal_stay_coupled": 4.962347796972624,
+          "equal_stay_wrong_source": 5.0821021817386365,
+          "equal_stay_independent": 4.961419970079022
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.908666686691077,
+          "coupled_minus_local_gaussian": 0.009245542762808867,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.24152036086302697,
+          "equal_stay_coupled_minus_persistence": -3.2664708935232554,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.1197543847660123,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.0009278268936023792
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "persistence": 0,
+          "local_gaussian": 0,
+          "equal_stay_local_gaussian": 0,
+          "coupled": 0,
+          "wrong_source": 0,
+          "independent": 0,
+          "equal_stay_coupled": 0,
+          "equal_stay_wrong_source": 0,
+          "equal_stay_independent": 0
+        },
+        "bits_per_probe": {
+          "persistence": null,
+          "local_gaussian": null,
+          "equal_stay_local_gaussian": null,
+          "coupled": null,
+          "wrong_source": null,
+          "independent": null,
+          "equal_stay_coupled": null,
+          "equal_stay_wrong_source": null,
+          "equal_stay_independent": null
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": null,
+          "coupled_minus_local_gaussian": null,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+          "equal_stay_coupled_minus_persistence": null,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+          "equal_stay_coupled_minus_equal_stay_independent": null
+        }
+      }
+    },
+    "G423": {
+      "all": {
+        "probes": 404,
+        "summed_bits": {
+          "persistence": 46.20587112138995,
+          "local_gaussian": 87.38612729916474,
+          "equal_stay_local_gaussian": 39.28849045649944,
+          "coupled": 140.48130325615003,
+          "wrong_source": 152.33969501798288,
+          "independent": 146.9867196420057,
+          "equal_stay_coupled": 39.80767146348441,
+          "equal_stay_wrong_source": 39.92599462188385,
+          "equal_stay_independent": 39.67526163911103
+        },
+        "bits_per_probe": {
+          "persistence": 0.11437096812225235,
+          "local_gaussian": 0.21630229529496223,
+          "equal_stay_local_gaussian": 0.09724873875371148,
+          "coupled": 0.3477259981587872,
+          "wrong_source": 0.3770784530148091,
+          "independent": 0.36382851396536064,
+          "equal_stay_coupled": 0.09853384025614953,
+          "equal_stay_wrong_source": 0.09882671936109864,
+          "equal_stay_independent": 0.0982060931661164
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": 0.23335503003653485,
+          "coupled_minus_local_gaussian": 0.13142370286382496,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0012851015024380502,
+          "equal_stay_coupled_minus_persistence": -0.015837127866102814,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.00029287910494911213,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.00032774709003312595
+        }
+      },
+      "any_changed": {
+        "probes": 2,
+        "summed_bits": {
+          "persistence": 16.45763738099176,
+          "local_gaussian": 2.7392936191641217,
+          "equal_stay_local_gaussian": 9.540256716101249,
+          "coupled": 3.092472100913376,
+          "wrong_source": 3.360473711994434,
+          "independent": 2.7696108540682465,
+          "equal_stay_coupled": 10.059437723086223,
+          "equal_stay_wrong_source": 10.177760881485662,
+          "equal_stay_independent": 9.927027898712836
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.3696468095820609,
+          "equal_stay_local_gaussian": 4.770128358050624,
+          "coupled": 1.546236050456688,
+          "wrong_source": 1.680236855997217,
+          "independent": 1.3848054270341232,
+          "equal_stay_coupled": 5.029718861543111,
+          "equal_stay_wrong_source": 5.088880440742831,
+          "equal_stay_independent": 4.963513949356418
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.6825826400391914,
+          "coupled_minus_local_gaussian": 0.17658924087462724,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.259590503492487,
+          "equal_stay_coupled_minus_persistence": -3.199099828952768,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.05916157919971976,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.06620491218669322
+        }
+      },
+      "unchanged": {
+        "probes": 402,
+        "summed_bits": {
+          "persistence": 29.748233740398188,
+          "local_gaussian": 84.64683368000064,
+          "equal_stay_local_gaussian": 29.748233740398188,
+          "coupled": 137.3888311552367,
+          "wrong_source": 148.9792213059884,
+          "independent": 144.21710878793746,
+          "equal_stay_coupled": 29.748233740398188,
+          "equal_stay_wrong_source": 29.748233740398188,
+          "equal_stay_independent": 29.748233740398188
+        },
+        "bits_per_probe": {
+          "persistence": 0.07400058144377658,
+          "local_gaussian": 0.21056426288557373,
+          "equal_stay_local_gaussian": 0.07400058144377658,
+          "coupled": 0.34176326158019077,
+          "wrong_source": 0.37059507787559304,
+          "independent": 0.35874902683566534,
+          "equal_stay_coupled": 0.07400058144377658,
+          "equal_stay_wrong_source": 0.07400058144377658,
+          "equal_stay_independent": 0.07400058144377658
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": 0.2677626801364142,
+          "coupled_minus_local_gaussian": 0.13119899869461704,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0,
+          "equal_stay_coupled_minus_persistence": 0.0,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": 0.0,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.0
+        }
+      },
+      "source_only_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "persistence": 0,
+          "local_gaussian": 0,
+          "equal_stay_local_gaussian": 0,
+          "coupled": 0,
+          "wrong_source": 0,
+          "independent": 0,
+          "equal_stay_coupled": 0,
+          "equal_stay_wrong_source": 0,
+          "equal_stay_independent": 0
+        },
+        "bits_per_probe": {
+          "persistence": null,
+          "local_gaussian": null,
+          "equal_stay_local_gaussian": null,
+          "coupled": null,
+          "wrong_source": null,
+          "independent": null,
+          "equal_stay_coupled": null,
+          "equal_stay_wrong_source": null,
+          "equal_stay_independent": null
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": null,
+          "coupled_minus_local_gaussian": null,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+          "equal_stay_coupled_minus_persistence": null,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+          "equal_stay_coupled_minus_equal_stay_independent": null
+        }
+      },
+      "destination_only_changed": {
+        "probes": 2,
+        "summed_bits": {
+          "persistence": 16.45763738099176,
+          "local_gaussian": 2.7392936191641217,
+          "equal_stay_local_gaussian": 9.540256716101249,
+          "coupled": 3.092472100913376,
+          "wrong_source": 3.360473711994434,
+          "independent": 2.7696108540682465,
+          "equal_stay_coupled": 10.059437723086223,
+          "equal_stay_wrong_source": 10.177760881485662,
+          "equal_stay_independent": 9.927027898712836
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.3696468095820609,
+          "equal_stay_local_gaussian": 4.770128358050624,
+          "coupled": 1.546236050456688,
+          "wrong_source": 1.680236855997217,
+          "independent": 1.3848054270341232,
+          "equal_stay_coupled": 5.029718861543111,
+          "equal_stay_wrong_source": 5.088880440742831,
+          "equal_stay_independent": 4.963513949356418
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.6825826400391914,
+          "coupled_minus_local_gaussian": 0.17658924087462724,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.259590503492487,
+          "equal_stay_coupled_minus_persistence": -3.199099828952768,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.05916157919971976,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.06620491218669322
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "persistence": 0,
+          "local_gaussian": 0,
+          "equal_stay_local_gaussian": 0,
+          "coupled": 0,
+          "wrong_source": 0,
+          "independent": 0,
+          "equal_stay_coupled": 0,
+          "equal_stay_wrong_source": 0,
+          "equal_stay_independent": 0
+        },
+        "bits_per_probe": {
+          "persistence": null,
+          "local_gaussian": null,
+          "equal_stay_local_gaussian": null,
+          "coupled": null,
+          "wrong_source": null,
+          "independent": null,
+          "equal_stay_coupled": null,
+          "equal_stay_wrong_source": null,
+          "equal_stay_independent": null
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": null,
+          "coupled_minus_local_gaussian": null,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+          "equal_stay_coupled_minus_persistence": null,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+          "equal_stay_coupled_minus_equal_stay_independent": null
+        }
+      }
+    },
+    "G476": {
+      "all": {
+        "probes": 239,
+        "summed_bits": {
+          "persistence": 188.937319255158,
+          "local_gaussian": 125.70355595688487,
+          "equal_stay_local_gaussian": 114.74850847435192,
+          "coupled": 162.66722459163532,
+          "wrong_source": 169.88200260350118,
+          "independent": 169.11577333611135,
+          "equal_stay_coupled": 121.02672471784538,
+          "equal_stay_wrong_source": 121.71985867587996,
+          "equal_stay_independent": 121.54629922084693
+        },
+        "bits_per_probe": {
+          "persistence": 0.7905327165487782,
+          "local_gaussian": 0.525956301074832,
+          "equal_stay_local_gaussian": 0.4801192823194641,
+          "coupled": 0.6806160024754616,
+          "wrong_source": 0.7108033581736452,
+          "independent": 0.7075973779753613,
+          "equal_stay_coupled": 0.5063879695307338,
+          "equal_stay_wrong_source": 0.5092881116145606,
+          "equal_stay_independent": 0.5085619214261378
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -0.10991671407331667,
+          "coupled_minus_local_gaussian": 0.15465970140062948,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.02626868721126971,
+          "equal_stay_coupled_minus_persistence": -0.28414474701804443,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.0029001420838266913,
+          "equal_stay_coupled_minus_equal_stay_independent": -0.0021739518954039757
+        }
+      },
+      "any_changed": {
+        "probes": 21,
+        "summed_bits": {
+          "persistence": 172.80519250041345,
+          "local_gaussian": 37.253411581068335,
+          "equal_stay_local_gaussian": 98.61638171960777,
+          "coupled": 37.89260706455906,
+          "wrong_source": 37.63918273435568,
+          "independent": 37.86179862892307,
+          "equal_stay_coupled": 104.89459796310108,
+          "equal_stay_wrong_source": 105.58773192113564,
+          "equal_stay_independent": 105.41417246610264
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.773971980050873,
+          "equal_stay_local_gaussian": 4.69601817712418,
+          "coupled": 1.804409860217098,
+          "wrong_source": 1.792342034969318,
+          "independent": 1.8029427918534795,
+          "equal_stay_coupled": 4.994980855385766,
+          "equal_stay_wrong_source": 5.027987234339792,
+          "equal_stay_independent": 5.01972249838584
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.4244088302787805,
+          "coupled_minus_local_gaussian": 0.030437880166224944,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.2989626782615859,
+          "equal_stay_coupled_minus_persistence": -3.2338378351101134,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.0330063789540269,
+          "equal_stay_coupled_minus_equal_stay_independent": -0.024741643000074493
+        }
+      },
+      "unchanged": {
+        "probes": 218,
+        "summed_bits": {
+          "persistence": 16.132126754743307,
+          "local_gaussian": 88.45014437581649,
+          "equal_stay_local_gaussian": 16.132126754743307,
+          "coupled": 124.77461752707622,
+          "wrong_source": 132.24281986914562,
+          "independent": 131.25397470718823,
+          "equal_stay_coupled": 16.132126754743307,
+          "equal_stay_wrong_source": 16.132126754743307,
+          "equal_stay_independent": 16.132126754743307
+        },
+        "bits_per_probe": {
+          "persistence": 0.07400058144377664,
+          "local_gaussian": 0.405734607228516,
+          "equal_stay_local_gaussian": 0.07400058144377664,
+          "coupled": 0.5723606308581478,
+          "wrong_source": 0.606618439766723,
+          "independent": 0.6020824527852672,
+          "equal_stay_coupled": 0.07400058144377664,
+          "equal_stay_wrong_source": 0.07400058144377664,
+          "equal_stay_independent": 0.07400058144377664
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": 0.4983600494143711,
+          "coupled_minus_local_gaussian": 0.16662602362963178,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0,
+          "equal_stay_coupled_minus_persistence": 0.0,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": 0.0,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.0
+        }
+      },
+      "source_only_changed": {
+        "probes": 13,
+        "summed_bits": {
+          "persistence": 106.97464297644646,
+          "local_gaussian": 26.10590125596739,
+          "equal_stay_local_gaussian": 62.798388078344765,
+          "coupled": 25.830039731658573,
+          "wrong_source": 25.567396436188428,
+          "independent": 26.228305503610294,
+          "equal_stay_coupled": 66.65874494719915,
+          "equal_stay_wrong_source": 66.9549526478898,
+          "equal_stay_independent": 67.21715994619962
+        },
+        "bits_per_probe": {
+          "persistence": 8.228818690495881,
+          "local_gaussian": 2.00814625045903,
+          "equal_stay_local_gaussian": 4.8306452367957515,
+          "coupled": 1.9869261332045056,
+          "wrong_source": 1.9667228027837251,
+          "independent": 2.0175619618161766,
+          "equal_stay_coupled": 5.127595765169166,
+          "equal_stay_wrong_source": 5.1503809729146,
+          "equal_stay_independent": 5.170550765092278
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.241892557291376,
+          "coupled_minus_local_gaussian": -0.021220117254524294,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.2969505283734145,
+          "equal_stay_coupled_minus_persistence": -3.101222925326716,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.022785207745434157,
+          "equal_stay_coupled_minus_equal_stay_independent": -0.042954999923112455
+        }
+      },
+      "destination_only_changed": {
+        "probes": 8,
+        "summed_bits": {
+          "persistence": 65.83054952396704,
+          "local_gaussian": 11.147510325100953,
+          "equal_stay_local_gaussian": 35.81799364126302,
+          "coupled": 12.06256733290048,
+          "wrong_source": 12.071786298167249,
+          "independent": 11.633493125312782,
+          "equal_stay_coupled": 38.235853015901924,
+          "equal_stay_wrong_source": 38.63277927324584,
+          "equal_stay_independent": 38.19701251990306
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.393438790637619,
+          "equal_stay_local_gaussian": 4.477249205157878,
+          "coupled": 1.50782091661256,
+          "wrong_source": 1.508973287270906,
+          "independent": 1.4541866406640978,
+          "equal_stay_coupled": 4.7794816269877405,
+          "equal_stay_wrong_source": 4.82909740915573,
+          "equal_stay_independent": 4.774626564987883
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.72099777388332,
+          "coupled_minus_local_gaussian": 0.11438212597494091,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.30223242182986265,
+          "equal_stay_coupled_minus_persistence": -3.449337063508139,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.04961578216798923,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.004855061999857746
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "persistence": 0,
+          "local_gaussian": 0,
+          "equal_stay_local_gaussian": 0,
+          "coupled": 0,
+          "wrong_source": 0,
+          "independent": 0,
+          "equal_stay_coupled": 0,
+          "equal_stay_wrong_source": 0,
+          "equal_stay_independent": 0
+        },
+        "bits_per_probe": {
+          "persistence": null,
+          "local_gaussian": null,
+          "equal_stay_local_gaussian": null,
+          "coupled": null,
+          "wrong_source": null,
+          "independent": null,
+          "equal_stay_coupled": null,
+          "equal_stay_wrong_source": null,
+          "equal_stay_independent": null
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": null,
+          "coupled_minus_local_gaussian": null,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+          "equal_stay_coupled_minus_persistence": null,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+          "equal_stay_coupled_minus_equal_stay_independent": null
+        }
+      }
+    },
+    "G505": {
+      "all": {
+        "probes": 1924,
+        "summed_bits": {
+          "persistence": 232.08011789740974,
+          "local_gaussian": 901.4196850111541,
+          "equal_stay_local_gaussian": 200.1301704641119,
+          "coupled": 1119.6120557727716,
+          "wrong_source": 1141.6478543451994,
+          "independent": 1178.0126388673004,
+          "equal_stay_coupled": 201.56370090590133,
+          "equal_stay_wrong_source": 201.5386417140262,
+          "equal_stay_independent": 201.50845295780616
+        },
+        "bits_per_probe": {
+          "persistence": 0.12062376190094061,
+          "local_gaussian": 0.46851334979789716,
+          "equal_stay_local_gaussian": 0.10401776011648227,
+          "coupled": 0.581918947906846,
+          "wrong_source": 0.5933720656679831,
+          "independent": 0.6122726813239607,
+          "equal_stay_coupled": 0.10476283830868052,
+          "equal_stay_wrong_source": 0.1047498137806789,
+          "equal_stay_independent": 0.10473412315894291
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": 0.4612951860059053,
+          "coupled_minus_local_gaussian": 0.11340559810894878,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.000745078192198248,
+          "equal_stay_coupled_minus_persistence": -0.015860923592260087,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": 1.3024528001626678e-05,
+          "equal_stay_coupled_minus_equal_stay_independent": 2.8715149737615253e-05
+        }
+      },
+      "any_changed": {
+        "probes": 11,
+        "summed_bits": {
+          "persistence": 90.51700559545469,
+          "local_gaussian": 18.678371787340293,
+          "equal_stay_local_gaussian": 58.56705816215804,
+          "coupled": 19.077730907617667,
+          "wrong_source": 19.38026367625616,
+          "independent": 18.924881229797602,
+          "equal_stay_coupled": 60.00058860394738,
+          "equal_stay_wrong_source": 59.975529412072234,
+          "equal_stay_independent": 59.94534065585224
+        },
+        "bits_per_probe": {
+          "persistence": 8.228818690495881,
+          "local_gaussian": 1.6980337988491174,
+          "equal_stay_local_gaussian": 5.32427801474164,
+          "coupled": 1.734339173419788,
+          "wrong_source": 1.7618421523869237,
+          "independent": 1.7204437481634185,
+          "equal_stay_coupled": 5.454598963995216,
+          "equal_stay_wrong_source": 5.45232085564293,
+          "equal_stay_independent": 5.449576423259295
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.494479517076093,
+          "coupled_minus_local_gaussian": 0.036305374570670394,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.13032094925357607,
+          "equal_stay_coupled_minus_persistence": -2.774219726500665,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": 0.0022781083522858125,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.005022540735921475
+        }
+      },
+      "unchanged": {
+        "probes": 1913,
+        "summed_bits": {
+          "persistence": 141.56311230195197,
+          "local_gaussian": 882.7413132238142,
+          "equal_stay_local_gaussian": 141.56311230195197,
+          "coupled": 1100.534324865154,
+          "wrong_source": 1122.2675906689428,
+          "independent": 1159.0877576375026,
+          "equal_stay_coupled": 141.56311230195197,
+          "equal_stay_wrong_source": 141.56311230195197,
+          "equal_stay_independent": 141.56311230195197
+        },
+        "bits_per_probe": {
+          "persistence": 0.07400058144378044,
+          "local_gaussian": 0.46144344653623326,
+          "equal_stay_local_gaussian": 0.07400058144378044,
+          "coupled": 0.5752923810063534,
+          "wrong_source": 0.586653209968083,
+          "independent": 0.6059005528685325,
+          "equal_stay_coupled": 0.07400058144378044,
+          "equal_stay_wrong_source": 0.07400058144378044,
+          "equal_stay_independent": 0.07400058144378044
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": 0.501291799562573,
+          "coupled_minus_local_gaussian": 0.11384893447012014,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0,
+          "equal_stay_coupled_minus_persistence": 0.0,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": 0.0,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.0
+        }
+      },
+      "source_only_changed": {
+        "probes": 5,
+        "summed_bits": {
+          "persistence": 41.144093452479396,
+          "local_gaussian": 7.643062493990983,
+          "equal_stay_local_gaussian": 25.584894093892824,
+          "coupled": 7.731572915570257,
+          "wrong_source": 7.516958360783422,
+          "independent": 7.781552463653959,
+          "equal_stay_coupled": 26.165420861466576,
+          "equal_stay_wrong_source": 25.771149083180806,
+          "equal_stay_independent": 26.176494204718985
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.5286124987981966,
+          "equal_stay_local_gaussian": 5.1169788187785645,
+          "coupled": 1.5463145831140515,
+          "wrong_source": 1.5033916721566842,
+          "independent": 1.5563104927307918,
+          "equal_stay_coupled": 5.2330841722933155,
+          "equal_stay_wrong_source": 5.154229816636161,
+          "equal_stay_independent": 5.235298840943797
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.6825041073818285,
+          "coupled_minus_local_gaussian": 0.017702084315854804,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.11610535351475022,
+          "equal_stay_coupled_minus_persistence": -2.995734518202564,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": 0.07885435565715397,
+          "equal_stay_coupled_minus_equal_stay_independent": -0.0022146686504818545
+        }
+      },
+      "destination_only_changed": {
+        "probes": 6,
+        "summed_bits": {
+          "persistence": 49.372912142975274,
+          "local_gaussian": 11.035309293349309,
+          "equal_stay_local_gaussian": 32.98216406826522,
+          "coupled": 11.346157992047411,
+          "wrong_source": 11.863305315472738,
+          "independent": 11.143328766143641,
+          "equal_stay_coupled": 33.8351677424808,
+          "equal_stay_wrong_source": 34.20438032889143,
+          "equal_stay_independent": 33.76884645113325
+        },
+        "bits_per_probe": {
+          "persistence": 8.22881869049588,
+          "local_gaussian": 1.8392182155582182,
+          "equal_stay_local_gaussian": 5.49702734471087,
+          "coupled": 1.891026332007902,
+          "wrong_source": 1.9772175525787896,
+          "independent": 1.8572214610239401,
+          "equal_stay_coupled": 5.6391946237468,
+          "equal_stay_wrong_source": 5.700730054815239,
+          "equal_stay_independent": 5.628141075188875
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": -6.337792358487977,
+          "coupled_minus_local_gaussian": 0.051808116449683674,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.14216727903592977,
+          "equal_stay_coupled_minus_persistence": -2.5896240667490793,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": -0.06153543106843884,
+          "equal_stay_coupled_minus_equal_stay_independent": 0.011053548557924842
+        }
+      },
+      "both_changed": {
+        "probes": 0,
+        "summed_bits": {
+          "persistence": 0,
+          "local_gaussian": 0,
+          "equal_stay_local_gaussian": 0,
+          "coupled": 0,
+          "wrong_source": 0,
+          "independent": 0,
+          "equal_stay_coupled": 0,
+          "equal_stay_wrong_source": 0,
+          "equal_stay_independent": 0
+        },
+        "bits_per_probe": {
+          "persistence": null,
+          "local_gaussian": null,
+          "equal_stay_local_gaussian": null,
+          "coupled": null,
+          "wrong_source": null,
+          "independent": null,
+          "equal_stay_coupled": null,
+          "equal_stay_wrong_source": null,
+          "equal_stay_independent": null
+        },
+        "paired_delta_bits_per_probe": {
+          "coupled_minus_persistence": null,
+          "coupled_minus_local_gaussian": null,
+          "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+          "equal_stay_coupled_minus_persistence": null,
+          "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+          "equal_stay_coupled_minus_equal_stay_independent": null
+        }
+      }
+    }
+  },
+  "camera_macro": {
+    "all": {
+      "supported_cameras": 4,
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": 0.2379466660726476,
+        "coupled_minus_local_gaussian": 0.1320105082396927,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.007305175086078627,
+        "equal_stay_coupled_minus_persistence": -0.08207756115872326,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": -0.0009092686163061505,
+        "equal_stay_coupled_minus_equal_stay_independent": -0.0004534870829029603
+      }
+    },
+    "any_changed": {
+      "supported_cameras": 4,
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": -6.627534418521286,
+        "coupled_minus_local_gaussian": 0.06314450959358286,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.23259862296766898,
+        "equal_stay_coupled_minus_persistence": -3.1184070710217004,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": -0.05241105864186829,
+        "equal_stay_coupled_minus_equal_stay_independent": 0.011853409204035645
+      }
+    },
+    "unchanged": {
+      "supported_cameras": 4,
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": 0.4155860031738524,
+        "coupled_minus_local_gaussian": 0.1351710260478293,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.0,
+        "equal_stay_coupled_minus_persistence": 0.0,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": 0.0,
+        "equal_stay_coupled_minus_equal_stay_independent": 0.0
+      }
+    },
+    "source_only_changed": {
+      "supported_cameras": 2,
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": -6.462198332336602,
+        "coupled_minus_local_gaussian": -0.001759016469334745,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.20652794094408236,
+        "equal_stay_coupled_minus_persistence": -3.0484787217646403,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": 0.028034573955859905,
+        "equal_stay_coupled_minus_equal_stay_independent": -0.022584834286797154
+      }
+    },
+    "destination_only_changed": {
+      "supported_cameras": 4,
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": -6.662509864775391,
+        "coupled_minus_local_gaussian": 0.08800625651551518,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": 0.2363776413053266,
+        "equal_stay_coupled_minus_persistence": -3.1261329631833106,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": -0.07251679430054003,
+        "equal_stay_coupled_minus_equal_stay_independent": 0.020760337409519547
+      }
+    },
+    "both_changed": {
+      "supported_cameras": 0,
+      "paired_delta_bits_per_probe": {
+        "coupled_minus_persistence": null,
+        "coupled_minus_local_gaussian": null,
+        "equal_stay_coupled_minus_equal_stay_local_gaussian": null,
+        "equal_stay_coupled_minus_persistence": null,
+        "equal_stay_coupled_minus_equal_stay_wrong_source": null,
+        "equal_stay_coupled_minus_equal_stay_independent": null
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "kind": "deterministic_synthetic_kernel_diagnostic",
+  "translation": {
+    "truth_xy": [
+      2,
+      0
+    ],
+    "image_wh": [
+      48,
+      48
+    ],
+    "patch_xyxy": [
+      17,
+      17,
+      32,
+      32
+    ],
+    "search_radius": 4,
+    "cases": {
+      "vertical_edge": {
+        "estimated_shift_xy": [
+          2,
+          -4
+        ],
+        "relative_ssd_improvement_vs_zero": 1.0,
+        "number_of_global_ssd_minima": 9,
+        "truth_is_unique_minimum": false,
+        "selected_ground_truth": false
+      },
+      "corner": {
+        "estimated_shift_xy": [
+          2,
+          0
+        ],
+        "relative_ssd_improvement_vs_zero": 1.0,
+        "number_of_global_ssd_minima": 1,
+        "truth_is_unique_minimum": true,
+        "selected_ground_truth": true
+      },
+      "periodic_vertical_bars": {
+        "estimated_shift_xy": [
+          -2,
+          -4
+        ],
+        "relative_ssd_improvement_vs_zero": 1.0,
+        "number_of_global_ssd_minima": 18,
+        "truth_is_unique_minimum": false,
+        "selected_ground_truth": false
+      },
+      "uniform": {
+        "estimated_shift_xy": [
+          0,
+          0
+        ],
+        "relative_ssd_improvement_vs_zero": 0.0,
+        "number_of_global_ssd_minima": 81,
+        "truth_is_unique_minimum": false,
+        "selected_ground_truth": false
+      }
+    }
+  },
+  "sampling": {
+    "description": "64x64, 2x2 square luma 192 on 32, shift (+1,0), stride 4; exact nonzero contrast in noiseless arithmetic",
+    "native_integrated_contrast": 640,
+    "lattice_offsets": 16,
+    "methods": {
+      "stride_pick": {
+        "visible": 4,
+        "nonzero_temporal_residual": 4,
+        "native_equivalent_integrated_contrast_range": [
+          0.0,
+          2560.0
+        ]
+      },
+      "area_mean": {
+        "visible": 16,
+        "nonzero_temporal_residual": 8,
+        "native_equivalent_integrated_contrast_range": [
+          640.0,
+          640.0
+        ]
+      }
+    }
+  }
+}

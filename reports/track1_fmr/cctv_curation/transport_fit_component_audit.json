@@ -1,0 +1,61 @@
+{
+  "tag": "transport_fold2_heldout_v1",
+  "protocol_sha256": "efbf78027a3f7931cf347cbe832edda1d1db185e3f0dc5595a40334ccebac2dd",
+  "clips": [
+    {
+      "clip_id": "2018-03-05.10-40-00.10-45-00.hospital.G479",
+      "frames": 120,
+      "frames_with_probes": 1,
+      "probes": 3,
+      "same_parent_box": 1,
+      "different_parent_box": 0,
+      "fallback_no_component": 2,
+      "source_background_known": 0,
+      "median_distance_to_nearest_internal_luma_boundary": 13.25
+    },
+    {
+      "clip_id": "2018-03-07.17-00-00.17-05-00.bus.G331",
+      "frames": 120,
+      "frames_with_probes": 45,
+      "probes": 110,
+      "same_parent_box": 67,
+      "different_parent_box": 0,
+      "fallback_no_component": 43,
+      "source_background_known": 18,
+      "median_distance_to_nearest_internal_luma_boundary": 44.424267578125
+    },
+    {
+      "clip_id": "2018-03-07.17-25-01.17-30-01.hospital.G436",
+      "frames": 120,
+      "frames_with_probes": 62,
+      "probes": 101,
+      "same_parent_box": 28,
+      "different_parent_box": 0,
+      "fallback_no_component": 73,
+      "source_background_known": 64,
+      "median_distance_to_nearest_internal_luma_boundary": 21.173751220703124
+    },
+    {
+      "clip_id": "2018-03-11.16-30-00.16-35-00.school.G299",
+      "frames": 120,
+      "frames_with_probes": 37,
+      "probes": 82,
+      "same_parent_box": 60,
+      "different_parent_box": 0,
+      "fallback_no_component": 22,
+      "source_background_known": 5,
+      "median_distance_to_nearest_internal_luma_boundary": 24.814152644230766
+    },
+    {
+      "clip_id": "2018-03-11.17-10-00.17-15-00.school.G639",
+      "frames": 120,
+      "frames_with_probes": 44,
+      "probes": 53,
+      "same_parent_box": 0,
+      "different_parent_box": 1,
+      "fallback_no_component": 52,
+      "source_background_known": 38,
+      "median_distance_to_nearest_internal_luma_boundary": 7.989485677083337
+    }
+  ]
+}
